@@ -1,0 +1,35 @@
+/* All application surfaces, status colors, charts and SVG nodes share this palette. */
+:root, :root[data-theme="dark"] {
+ color-scheme: dark;
+ --bg:#0b111b; --side:#0f1927; --top:#0e1723;
+ --panel:#142030; --panel2:#101a28; --raised:#1c2b3e;
+ --border:#26384c; --stroke:#3a516a;
+ --text:#eaf0f7; --muted:#a7b8cb; --faint:#8ca1b8;
+ --cyan:#54d5e6; --green:#6ee1af; --red:#ff96a0; --amber:#f2c675; --purple:#bca9ff; --blue:#90b9ec;
+ --cyan-soft:#163340; --cyan-border:#37788a; --purple-soft:#31284c; --purple-border:#574775;
+ --green-soft:#17372d; --green-border:#356451; --green-text:#9be6cd;
+ --amber-soft:#382f23; --amber-border:#695537; --amber-text:#e6c89f;
+ --red-soft:#3b2630; --red-border:#6c414c; --red-text:#ffc2c9;
+ --primary-text:#082630; --primary-start:#70e5ed; --primary-end:#48c9d8; --primary-hover:#91f0f5;
+ --hero-a:#172c3f; --hero-b:#142030; --hero-halo:#1c435888; --hero-grid:#6aabba12;
+ --line-dash:#427b9277; --glow-cyan:#42c5db26; --glow-green:#68dda94a; --shadow:#00000026; --mask:#0008;
+ --switch-off:#41566e; --switch-on:#36a8ba; --switch-knob:#f6ffff;
+ --graph-node:#172638; --graph-active:#20384f; --graph-grid:#34506a; --graph-edge:#44627e;
+}
+:root[data-theme="light"] {
+ color-scheme: light;
+ --bg:#f1f5f9; --side:#ffffff; --top:#ffffff;
+ --panel:#ffffff; --panel2:#f7fafc; --raised:#e9f0f6;
+ --border:#d3dfe9; --stroke:#abbfd0;
+ --text:#17283b; --muted:#425a72; --faint:#526b82;
+ --cyan:#087d91; --green:#16734f; --red:#b62d45; --amber:#925700; --purple:#6443b1; --blue:#275f9e;
+ --cyan-soft:#e3f3f6; --cyan-border:#94c9d2; --purple-soft:#eee8fa; --purple-border:#cbbce8;
+ --green-soft:#e5f5ed; --green-border:#99cbb3; --green-text:#176642;
+ --amber-soft:#fff4dd; --amber-border:#dbc291; --amber-text:#79501b;
+ --red-soft:#fff0f2; --red-border:#e5b4bd; --red-text:#92253b;
+ --primary-text:#ffffff; --primary-start:#087d91; --primary-end:#086b80; --primary-hover:#065c71;
+ --hero-a:#e7f3f6; --hero-b:#f8fbfd; --hero-halo:#c4e8ef88; --hero-grid:#5897b31c;
+ --line-dash:#7fa9bcbb; --glow-cyan:#087d9115; --glow-green:#16734f24; --shadow:#29425a12; --mask:#0008;
+ --switch-off:#acbdcc; --switch-on:#087d91; --switch-knob:#ffffff;
+ --graph-node:#ffffff; --graph-active:#e1f1f5; --graph-grid:#b9cfdd; --graph-edge:#95afc0;
+}

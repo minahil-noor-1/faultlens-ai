@@ -1,0 +1,4035 @@
+{
+  "provider": "demo",
+  "note": "Rule-based offline simulator only; not LLM prompting evaluation.",
+  "rows": [
+    {
+      "case_id": "F-001",
+      "mode": "direct",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "pick_error",
+        "correct": false,
+        "initial_correct": false,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": false,
+        "validator_issues": [
+          "Contradictory observations: label_conflict",
+          "Alternative label_swap has stronger observable support."
+        ],
+        "seconds": 0.000249,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "pick_error",
+        "label": "Incorrect item picked",
+        "evidence_ids": [
+          "E101",
+          "E102"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: pick_exception, wrong_bin_hint, wrong_item; conflicting observations: label_conflict."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "cot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000204,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "few_shot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000195,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "self_consistency",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000517,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "tot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000625,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "react",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000385,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "react_reflection",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000429,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "direct",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000129,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "cot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000106,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "few_shot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000104,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "self_consistency",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00026,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "tot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000315,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "react",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000197,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "react_reflection",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000233,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "direct",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000102,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "cot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.3e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "few_shot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.2e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "self_consistency",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000234,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "tot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00029,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "react",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00018,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "react_reflection",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000217,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "direct",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.6e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "cot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 8.9e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "few_shot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 8.8e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "self_consistency",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000224,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "tot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00028,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "react",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00018,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "react_reflection",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00021,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "direct",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.8e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "cot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.2e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "few_shot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 8.9e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "self_consistency",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000227,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "tot",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000281,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "react",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000176,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "react_reflection",
+      "repeat": 1,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00021,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "direct",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "pick_error",
+        "correct": false,
+        "initial_correct": false,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": false,
+        "validator_issues": [
+          "Contradictory observations: label_conflict",
+          "Alternative label_swap has stronger observable support."
+        ],
+        "seconds": 0.00012,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "pick_error",
+        "label": "Incorrect item picked",
+        "evidence_ids": [
+          "E101",
+          "E102"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: pick_exception, wrong_bin_hint, wrong_item; conflicting observations: label_conflict."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "cot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00011,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "few_shot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000108,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "self_consistency",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00026,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "tot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000327,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "react",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000209,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "react_reflection",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000255,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "direct",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000113,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "cot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000102,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "few_shot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000106,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "self_consistency",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000248,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "tot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000317,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "react",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000198,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "react_reflection",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000232,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "direct",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000106,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "cot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.3e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "few_shot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.2e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "self_consistency",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000233,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "tot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000289,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "react",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000182,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "react_reflection",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000215,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "direct",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000101,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "cot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "few_shot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 8.8e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "self_consistency",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000221,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "tot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00029,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "react",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000171,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "react_reflection",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000208,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "direct",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.6e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "cot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.1e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "few_shot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 8.9e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "self_consistency",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000223,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "tot",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000278,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "react",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000176,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "react_reflection",
+      "repeat": 2,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000213,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "direct",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "pick_error",
+        "correct": false,
+        "initial_correct": false,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": false,
+        "validator_issues": [
+          "Contradictory observations: label_conflict",
+          "Alternative label_swap has stronger observable support."
+        ],
+        "seconds": 0.00012,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "pick_error",
+        "label": "Incorrect item picked",
+        "evidence_ids": [
+          "E101",
+          "E102"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: pick_exception, wrong_bin_hint, wrong_item; conflicting observations: label_conflict."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "cot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000108,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "few_shot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000106,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "self_consistency",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000258,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "tot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000332,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "react",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000208,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-001",
+      "mode": "react_reflection",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "label_swap",
+        "predicted_hypothesis": "label_swap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000255,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 10
+      },
+      "diagnosis": {
+        "hypothesis_id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "evidence_ids": [
+          "E105",
+          "E112"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: batch_pattern, label_conflict; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "direct",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000108,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "cot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.9e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "few_shot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.8e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "self_consistency",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000241,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "tot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000307,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "react",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000194,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-002",
+      "mode": "react_reflection",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "duplicate_receipt",
+        "predicted_hypothesis": "duplicate_receipt",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000232,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 9
+      },
+      "diagnosis": {
+        "hypothesis_id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "evidence_ids": [
+          "E204",
+          "E205",
+          "E212",
+          "E213"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: duplicate_receipt_id, same_dock_count; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "direct",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.9e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "cot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.1e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "few_shot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.1e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "self_consistency",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00022,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "tot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000284,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "react",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000327,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-003",
+      "mode": "react_reflection",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "retry_duplicate",
+        "predicted_hypothesis": "retry_duplicate",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000217,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "evidence_ids": [
+          "E303",
+          "E304",
+          "E312"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: retry_trace, same_order_two_jobs; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "direct",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.4e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "cot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 8.8e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "few_shot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 8.7e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "self_consistency",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000222,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "tot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000276,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "react",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00017,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-004",
+      "mode": "react_reflection",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "packaging_gap",
+        "predicted_hypothesis": "packaging_gap",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000216,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "evidence_ids": [
+          "E401",
+          "E404",
+          "E412"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: damage_pattern, insufficient_cushion; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "direct",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 9.4e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "cot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 8.9e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "few_shot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 8.8e-05,
+        "reasoning_steps": 1,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "self_consistency",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000218,
+        "reasoning_steps": 3,
+        "tool_calls": 0,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "tot",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000276,
+        "reasoning_steps": 6,
+        "tool_calls": 5,
+        "llm_calls": 0,
+        "decision_calls": 1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Selected using bounded two-level branch expansion, contradiction checks and observable evidence scores."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "react",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.000173,
+        "reasoning_steps": 2,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 2,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    },
+    {
+      "case_id": "F-005",
+      "mode": "react_reflection",
+      "repeat": 3,
+      "status": "completed",
+      "metrics": {
+        "expected_hypothesis": "cutoff_error",
+        "predicted_hypothesis": "cutoff_error",
+        "correct": true,
+        "initial_correct": true,
+        "improved": false,
+        "grounding_precision": 1.0,
+        "invalid_citations": 0,
+        "validator_pass": true,
+        "validator_issues": [],
+        "seconds": 0.00021,
+        "reasoning_steps": 3,
+        "tool_calls": 1,
+        "llm_calls": 0,
+        "decision_calls": 3,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "actual_models": [],
+        "observed_count": 8
+      },
+      "diagnosis": {
+        "hypothesis_id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "evidence_ids": [
+          "E501",
+          "E504",
+          "E512"
+        ],
+        "invalid_evidence_ids": [],
+        "summary": "Observed support: cutoff_mismatch, queue_misaligned; conflicting observations: none."
+      }
+    }
+  ],
+  "aggregate": [
+    {
+      "mode": "direct",
+      "attempted": 15,
+      "completed": 15,
+      "failed": 0,
+      "accuracy": 0.8,
+      "agreement": 1.0,
+      "seconds": 0.000115,
+      "steps": 1,
+      "tools": 0,
+      "calls": 0,
+      "decisions": 1,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "validator_pass": 0.8,
+      "grounding": 1.0,
+      "improvement_rate": 0,
+      "actual_models": []
+    },
+    {
+      "mode": "cot",
+      "attempted": 15,
+      "completed": 15,
+      "failed": 0,
+      "accuracy": 1,
+      "agreement": 1.0,
+      "seconds": 0.000103,
+      "steps": 1,
+      "tools": 0,
+      "calls": 0,
+      "decisions": 1,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "validator_pass": 1,
+      "grounding": 1.0,
+      "improvement_rate": 0,
+      "actual_models": []
+    },
+    {
+      "mode": "few_shot",
+      "attempted": 15,
+      "completed": 15,
+      "failed": 0,
+      "accuracy": 1,
+      "agreement": 1.0,
+      "seconds": 0.000101,
+      "steps": 1,
+      "tools": 0,
+      "calls": 0,
+      "decisions": 1,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "validator_pass": 1,
+      "grounding": 1.0,
+      "improvement_rate": 0,
+      "actual_models": []
+    },
+    {
+      "mode": "self_consistency",
+      "attempted": 15,
+      "completed": 15,
+      "failed": 0,
+      "accuracy": 1,
+      "agreement": 1.0,
+      "seconds": 0.000254,
+      "steps": 3,
+      "tools": 0,
+      "calls": 0,
+      "decisions": 3,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "validator_pass": 1,
+      "grounding": 1.0,
+      "improvement_rate": 0,
+      "actual_models": []
+    },
+    {
+      "mode": "tot",
+      "attempted": 15,
+      "completed": 15,
+      "failed": 0,
+      "accuracy": 1,
+      "agreement": 1.0,
+      "seconds": 0.000318,
+      "steps": 6,
+      "tools": 5,
+      "calls": 0,
+      "decisions": 1,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "validator_pass": 1,
+      "grounding": 1.0,
+      "improvement_rate": 0,
+      "actual_models": []
+    },
+    {
+      "mode": "react",
+      "attempted": 15,
+      "completed": 15,
+      "failed": 0,
+      "accuracy": 1,
+      "agreement": 1.0,
+      "seconds": 0.000208,
+      "steps": 2,
+      "tools": 1,
+      "calls": 0,
+      "decisions": 2,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "validator_pass": 1,
+      "grounding": 1.0,
+      "improvement_rate": 0,
+      "actual_models": []
+    },
+    {
+      "mode": "react_reflection",
+      "attempted": 15,
+      "completed": 15,
+      "failed": 0,
+      "accuracy": 1,
+      "agreement": 1.0,
+      "seconds": 0.000237,
+      "steps": 3,
+      "tools": 1,
+      "calls": 0,
+      "decisions": 3,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "validator_pass": 1,
+      "grounding": 1.0,
+      "improvement_rate": 0,
+      "actual_models": []
+    }
+  ]
+}

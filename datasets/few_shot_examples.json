@@ -1,0 +1,22 @@
+[
+  {
+    "incident": "A subscription renewal was billed twice",
+    "evidence": [
+      "one authorization",
+      "two processing jobs sharing transaction ID"
+    ],
+    "hypothesis": "duplicate renewal processing",
+    "summary": "One authorization rules against a second purchase; shared job identifier supports an idempotency issue.",
+    "decision": "Check renewal event IDs before reversing the duplicate."
+  },
+  {
+    "incident": "A display case is reported damaged",
+    "evidence": [
+      "no inspection record",
+      "unverified customer report"
+    ],
+    "hypothesis": "unknown",
+    "summary": "Neither origin nor timing of the damage is established.",
+    "decision": "Request inspection and handoff evidence; abstain until corroborated."
+  }
+]

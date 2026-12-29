@@ -1,0 +1,37 @@
+digraph FaultLens {
+  graph [rankdir=TB, bgcolor="#0b1524", pad=".4", nodesep=".22", ranksep=".44", splines=ortho, label="FAULTLENS AI  /  INVESTIGATION ARCHITECTURE", labelloc=t, fontname="Arial", fontsize=21, fontcolor="#e5eef8"];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, color="#395472", fillcolor="#14263a", fontcolor="#e5eef8", margin=".18,.12"];
+  edge [color="#7d9eb8", fontcolor="#afc4db", fontname="Arial", fontsize=10, arrowsize=.65];
+  ui [label="React / TypeScript console\nInvestigation • evidence audit • Experiment lab"];
+  api [label="FastAPI + background jobs\nValidated requests • event stream"];
+  pair [label="Optional controlled pair\nBaseline + intervention (memory off)",color="#b1a0ff"];
+  orch [label="LangGraph bounded workflow\nShared investigation state",fillcolor="#173d47",color="#4bd4e4"];
+  i [label="Evidence Investigator\nObserve and request records",color="#43c6d9"];
+  a [label="Root Cause Analyst\nHypotheses and reasoning",color="#a790ff"];
+  p [label="Resolution Planner\nAllowlisted action proposals",color="#f4bd64"];
+  c [label="Critical Evaluator\nValidate • critique • revise",color="#6ae1ab"];
+  env [label="Synthetic environment\nEvidence tools • late event"];
+  llm [label="Hosted LLM adapter\nGroq / OpenRouter\nExplicit offline rule mode"];
+  mem [label="SQLite episodic memory\nVerified prior cases"];
+  eval [label="Independent evaluation\nHidden ground truth • measured metrics"];
+  db [label="SQLite execution history\nRuns • benchmarks • comparisons"];
+  ui -> api;
+  api -> orch [label="single run"];
+  api -> pair;
+  pair -> orch [label="two independent runs"];
+  orch -> i;
+  {rank=same;i;a;p;c}
+  i -> a [label="observe"];
+  a -> p [label="propose"];
+  p -> c [label="review"];
+  c -> a [label="feedback", color="#6ae1ab", constraint=false];
+  {rank=same;env;llm;mem}
+  i -> env [dir=both];
+  a -> env [dir=both];
+  a -> llm [dir=both];
+  c -> llm [dir=both];
+  i -> mem [dir=both];
+  c -> eval [label="finish / withhold"];
+  eval -> db;
+  db -> api [constraint=false,dir=both];
+}

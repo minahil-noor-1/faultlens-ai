@@ -1,0 +1,19 @@
+{
+  "cases": 16,
+  "evidence_records": 131,
+  "late_records": 48,
+  "core_offline_executions": 105,
+  "full_dynamic_investigations": 16,
+  "dynamic_correct": 16,
+  "dynamic_validator_pass": 16,
+  "tests_run": 19,
+  "passed": 19,
+  "failures": 0,
+  "errors": 0,
+  "offline_executions": 336,
+  "paired_comparisons": 32,
+  "paired_full_investigations": 64,
+  "adaptation_improved": true,
+  "memory_episodes_retrieved": 1,
+  "live_hosted_llm_test": "not executed without user credentials"
+}

@@ -1,0 +1,17 @@
+case_id,title,initial,final,correct,validator_pass,action_status,records_observed,events,rounds,tool_calls
+F-001,Wrong keyboard delivered,Incorrect item picked,Receiving barcode labels swapped,True,True,simulated_applied,10,59,2,11
+F-002,Stock count discrepancy,Duplicate receipt transaction,Duplicate receipt transaction,True,True,simulated_applied,9,41,1,9
+F-003,Duplicate shipment,Order retry created duplicate fulfillment,Order retry created duplicate fulfillment,True,True,simulated_applied,8,37,1,8
+F-004,Damaged shipment,Insufficient packaging protection,Insufficient packaging protection,True,True,simulated_applied,8,37,1,8
+F-005,Dispatch delay,Incorrect dispatch cutoff configuration,Incorrect dispatch cutoff configuration,True,True,simulated_applied,8,37,1,8
+F-006,Repeated battery returns,Manufacturing batch defect,Manufacturing batch defect,True,True,simulated_applied,8,37,1,8
+F-007,Invoice price mismatch,Invoice service used stale pricing cache,Invoice service used stale pricing cache,True,True,simulated_applied,8,37,1,8
+F-008,Conflicting delivery reports,Insufficient evidence,Insufficient evidence,True,True,pending_evidence,8,35,1,7
+F-009,Orders routed to wrong depot,Insufficient evidence,Outdated route-zone mapping,True,True,simulated_applied,8,47,2,8
+F-010,Return refunds remain pending,Return acceptance event was not published,Return acceptance event was not published,True,True,simulated_applied,8,37,1,8
+F-011,Supplier shipment shortage,Insufficient evidence,Supplier packed fewer units than ASN,True,True,simulated_applied,8,47,2,8
+F-012,Valid warranty claims rejected,Serial prefix assigned to wrong product generation,Serial prefix assigned to wrong product generation,True,True,simulated_applied,8,37,1,8
+F-013,Promotion applied to excluded items,Insufficient evidence,Campaign eligibility scope omitted category exclusions,True,True,simulated_applied,8,47,2,8
+F-014,Reserved stock sold twice,Concurrent reservation lacked atomic update,Concurrent reservation lacked atomic update,True,True,simulated_applied,8,37,1,8
+F-015,Label printing stops at one station,Printer queue bound to retired device,Printer queue bound to retired device,True,True,simulated_applied,8,37,1,8
+F-016,Unexplained packing-list variance,Insufficient evidence,Insufficient evidence,True,True,pending_evidence,8,35,1,7

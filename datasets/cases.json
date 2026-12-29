@@ -1,0 +1,2343 @@
+[
+  {
+    "id": "F-001",
+    "title": "Wrong keyboard delivered",
+    "category": "Fulfillment",
+    "priority": "High",
+    "description": "Order FL-418 specified a wireless keyboard; the customer received a wired model. Find the failure point and prevent recurrence.",
+    "hypotheses": [
+      {
+        "id": "label_swap",
+        "label": "Receiving barcode labels swapped",
+        "action": "quarantine_and_relabel",
+        "support": [
+          "label_conflict",
+          "batch_pattern"
+        ],
+        "contradict": [
+          "labels_verified"
+        ]
+      },
+      {
+        "id": "pick_error",
+        "label": "Incorrect item picked",
+        "action": "audit_and_repick",
+        "support": [
+          "pick_exception",
+          "wrong_item",
+          "wrong_bin_hint"
+        ],
+        "contradict": [
+          "label_conflict"
+        ]
+      },
+      {
+        "id": "carrier_swap",
+        "label": "Parcel exchanged in transit",
+        "action": "trace_carrier_handoff",
+        "support": [
+          "handoff_mismatch"
+        ],
+        "contradict": [
+          "seal_intact",
+          "batch_pattern"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E101",
+        "title": "Customer complaint",
+        "department": "Support",
+        "time": "09:02",
+        "text": "Customer reports a wired K12 keyboard inside a carton for wireless K17.",
+        "tags": [
+          "wrong_item"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E102",
+        "title": "Pick exception log",
+        "department": "Warehouse",
+        "time": "09:06",
+        "text": "The picker recorded a temporary aisle exception and manually confirmed the bin.",
+        "tags": [
+          "pick_exception",
+          "wrong_bin_hint"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E103",
+        "title": "Carrier handoff",
+        "department": "Logistics",
+        "time": "09:18",
+        "text": "Parcel seal identifier and delivery seal match. No handoff mismatch.",
+        "tags": [
+          "seal_intact"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E104",
+        "title": "Barcode scan audit",
+        "department": "Warehouse",
+        "time": "09:31",
+        "text": "Scanner read the expected K17 identifier on the physical item; the order scan was valid.",
+        "tags": [
+          "scan_verified"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E106",
+        "title": "Receiving lot manifest",
+        "department": "Quality",
+        "time": "09:44",
+        "text": "The item belongs to receiving lot RL-92; the final physical label audit is not yet available.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E105",
+        "title": "Receiving inspection",
+        "department": "Quality",
+        "time": "10:02",
+        "text": "Physical inspection finds K17 barcode stickers on K12 items. Three units from the same receiving batch have the same discrepancy.",
+        "tags": [
+          "label_conflict",
+          "batch_pattern"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E110",
+        "title": "Order confirmation",
+        "department": "Order processing",
+        "time": "09:47",
+        "text": "Order FL-418 line 1 contains SKU K17-WIRELESS, quantity one; the payment description is consistent with the order.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E111",
+        "title": "Packing station photo log",
+        "department": "Warehouse",
+        "time": "09:51",
+        "text": "Operator attached carton K17 label and scanner recorded a successful validation. No photo of the keyboard body was taken.",
+        "tags": [
+          "scan_verified"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E112",
+        "title": "Receiving photo comparison",
+        "department": "Quality",
+        "time": "10:07",
+        "text": "Photographs of RL-92 show K17 stickers on two independently sampled K12 cartons; the receiving label disagreement is repeated.",
+        "tags": [
+          "label_conflict",
+          "batch_pattern"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E113",
+        "title": "Handoff seal check",
+        "department": "Logistics",
+        "time": "10:11",
+        "text": "The dispatch and delivery seal identifiers are identical for FL-418.",
+        "tags": [
+          "seal_intact"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 12,
+      "cost": 240,
+      "minutes": 42
+    },
+    "benchmark": true
+  },
+  {
+    "id": "F-002",
+    "title": "Stock count discrepancy",
+    "category": "Inventory",
+    "priority": "Medium",
+    "description": "System shows 180 units; physical inventory count shows 140. Identify the discrepancy.",
+    "hypotheses": [
+      {
+        "id": "duplicate_receipt",
+        "label": "Duplicate receipt transaction",
+        "action": "reverse_duplicate_receipt",
+        "support": [
+          "duplicate_receipt_id",
+          "same_dock_count"
+        ],
+        "contradict": [
+          "receipts_distinct"
+        ]
+      },
+      {
+        "id": "stock_loss",
+        "label": "Physical stock missing",
+        "action": "audit_stock_movement",
+        "support": [
+          "physical_gap"
+        ],
+        "contradict": [
+          "sealed_storage",
+          "same_dock_count"
+        ]
+      },
+      {
+        "id": "count_error",
+        "label": "Cycle count recorded incorrectly",
+        "action": "repeat_cycle_count",
+        "support": [
+          "count_variance"
+        ],
+        "contradict": [
+          "count_confirmed"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E201",
+        "title": "Cycle count",
+        "department": "Inventory",
+        "time": "08:10",
+        "text": "First count shows a 40-unit physical gap; a manual count was requested.",
+        "tags": [
+          "physical_gap",
+          "count_variance"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E202",
+        "title": "Storage access journal",
+        "department": "Warehouse",
+        "time": "08:20",
+        "text": "No unrecorded access to the sealed stock cage.",
+        "tags": [
+          "sealed_storage"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E203",
+        "title": "Independent recount",
+        "department": "Quality",
+        "time": "08:38",
+        "text": "Two independent counters agree on 140 physical units.",
+        "tags": [
+          "count_confirmed"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E204",
+        "title": "Receiving transactions",
+        "department": "Inventory",
+        "time": "08:51",
+        "text": "Two receipt entries reference the same delivery note and each add 40 units.",
+        "tags": [
+          "duplicate_receipt_id"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E205",
+        "title": "Dock count reconciliation",
+        "department": "Warehouse",
+        "time": "09:15",
+        "text": "A single delivery of 40 units arrived. Both ledger entries reference that one dock count.",
+        "tags": [
+          "same_dock_count"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E210",
+        "title": "Stock ledger opening balance",
+        "department": "Inventory",
+        "time": "09:08",
+        "text": "Yesterday's accepted closing inventory was 140 units. No sale or transfer after close explains a further 40-unit quantity.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E211",
+        "title": "Dock scheduling calendar",
+        "department": "Receiving",
+        "time": "09:19",
+        "text": "Receiving appointment DR-202 had one scheduled truck and one unload slot.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E212",
+        "title": "Transaction export",
+        "department": "Inventory",
+        "time": "10:04",
+        "text": "Two posted receipts reference the same supplier delivery and the same 40-unit quantity.",
+        "tags": [
+          "duplicate_receipt_id"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E213",
+        "title": "Count supervisor sign-off",
+        "department": "Quality",
+        "time": "10:10",
+        "text": "A supervisor signs the independent 140-unit recount and matches both posted receipts to one dock count.",
+        "tags": [
+          "count_confirmed",
+          "same_dock_count"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 8,
+      "cost": 360,
+      "minutes": 58
+    },
+    "benchmark": true
+  },
+  {
+    "id": "F-003",
+    "title": "Duplicate shipment",
+    "category": "Order processing",
+    "priority": "High",
+    "description": "Customer received two parcels for the same order despite a single checkout.",
+    "hypotheses": [
+      {
+        "id": "retry_duplicate",
+        "label": "Order retry created duplicate fulfillment",
+        "action": "deduplicate_dispatch_events",
+        "support": [
+          "same_order_two_jobs",
+          "retry_trace"
+        ],
+        "contradict": [
+          "distinct_orders"
+        ]
+      },
+      {
+        "id": "double_order",
+        "label": "Customer placed two separate orders",
+        "action": "reconcile_checkout",
+        "support": [
+          "two_payments"
+        ],
+        "contradict": [
+          "single_checkout"
+        ]
+      },
+      {
+        "id": "carrier_duplicate",
+        "label": "Carrier delivered duplicate parcel",
+        "action": "trace_carrier_handoff",
+        "support": [
+          "duplicate_carrier_scan"
+        ],
+        "contradict": [
+          "two_pick_jobs"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E301",
+        "title": "Customer ticket",
+        "department": "Support",
+        "time": "12:12",
+        "text": "Two parcels arrived with distinct tracking numbers for the same order.",
+        "tags": [
+          "duplicate_carrier_scan"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E302",
+        "title": "Payment reconciliation",
+        "department": "Order processing",
+        "time": "12:18",
+        "text": "Only one checkout and payment authorization found.",
+        "tags": [
+          "single_checkout"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E303",
+        "title": "Warehouse picking queue",
+        "department": "Warehouse",
+        "time": "12:41",
+        "text": "Two completed picking jobs reference the same order number.",
+        "tags": [
+          "same_order_two_jobs",
+          "two_pick_jobs"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E304",
+        "title": "Dispatch service journal",
+        "department": "Order processing",
+        "time": "12:52",
+        "text": "A timeout retry reissued the fulfillment creation request without a duplicate guard.",
+        "tags": [
+          "retry_trace"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E310",
+        "title": "Account order history",
+        "department": "Support",
+        "time": "09:12",
+        "text": "Order O-303 is the only confirmed sale for the customer in the reported period.",
+        "tags": [
+          "single_checkout"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E311",
+        "title": "Carton identification list",
+        "department": "Warehouse",
+        "time": "09:19",
+        "text": "Two carton labels are associated with different jobs for O-303.",
+        "tags": [
+          "two_pick_jobs"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E312",
+        "title": "Queue retry log",
+        "department": "Order processing",
+        "time": "10:06",
+        "text": "A timeout was followed by a duplicate job submission with the same idempotency token.",
+        "tags": [
+          "retry_trace",
+          "same_order_two_jobs"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E313",
+        "title": "Carrier scan reconciliation",
+        "department": "Logistics",
+        "time": "10:09",
+        "text": "Both physical packages have separate labels generated from the two warehouse jobs.",
+        "tags": [
+          "two_pick_jobs"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 5,
+      "cost": 190,
+      "minutes": 33
+    },
+    "benchmark": true
+  },
+  {
+    "id": "F-004",
+    "title": "Damaged shipment",
+    "category": "Quality",
+    "priority": "High",
+    "description": "Several ceramic items reached customers cracked. Determine whether packaging, handling, or incoming defects caused damage.",
+    "hypotheses": [
+      {
+        "id": "packaging_gap",
+        "label": "Insufficient packaging protection",
+        "action": "revise_packaging_standard",
+        "support": [
+          "insufficient_cushion",
+          "damage_pattern"
+        ],
+        "contradict": [
+          "pack_verified"
+        ]
+      },
+      {
+        "id": "carrier_handling",
+        "label": "Abnormal carrier handling",
+        "action": "review_carrier_handling",
+        "support": [
+          "shock_event"
+        ],
+        "contradict": [
+          "normal_shock"
+        ]
+      },
+      {
+        "id": "incoming_defect",
+        "label": "Items already defective before packing",
+        "action": "quarantine_incoming_batch",
+        "support": [
+          "incoming_defects"
+        ],
+        "contradict": [
+          "incoming_passed"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E401",
+        "title": "Customer photographs",
+        "department": "Support",
+        "time": "14:07",
+        "text": "Three complaints show fractures near unprotected corners.",
+        "tags": [
+          "damage_pattern"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E402",
+        "title": "Incoming inspection",
+        "department": "Quality",
+        "time": "14:22",
+        "text": "Batch samples passed incoming visual inspection before dispatch.",
+        "tags": [
+          "incoming_passed"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E403",
+        "title": "Transport indicator",
+        "department": "Logistics",
+        "time": "14:39",
+        "text": "Recorded shock indicators remained in the expected range.",
+        "tags": [
+          "normal_shock"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E404",
+        "title": "Packaging audit",
+        "department": "Warehouse",
+        "time": "15:01",
+        "text": "The new carton insert leaves corner gaps; all affected parcels used this insert.",
+        "tags": [
+          "insufficient_cushion",
+          "damage_pattern"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E410",
+        "title": "Product specification",
+        "department": "Quality",
+        "time": "09:15",
+        "text": "Ceramic model C44 requires internal cushioning and a divider to prevent contact with the carton edge.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E411",
+        "title": "Carton procurement manifest",
+        "department": "Receiving",
+        "time": "09:23",
+        "text": "The carton supplier delivered the planned box dimensions; divider availability still needs verification.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E412",
+        "title": "Packaging station inspection",
+        "department": "Warehouse",
+        "time": "10:05",
+        "text": "Several outgoing C44 boxes lack the specified divider and protective insert.",
+        "tags": [
+          "insufficient_cushion"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E413",
+        "title": "Shock logger download",
+        "department": "Logistics",
+        "time": "10:10",
+        "text": "Shipment logger readings remain within the internal handling tolerance.",
+        "tags": [
+          "normal_shock"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 9,
+      "cost": 520,
+      "minutes": 65
+    },
+    "benchmark": true
+  },
+  {
+    "id": "F-005",
+    "title": "Dispatch delay",
+    "category": "Logistics",
+    "priority": "Medium",
+    "description": "Orders paid in the morning missed same-day dispatch despite available stock.",
+    "hypotheses": [
+      {
+        "id": "cutoff_error",
+        "label": "Incorrect dispatch cutoff configuration",
+        "action": "correct_dispatch_cutoff",
+        "support": [
+          "cutoff_mismatch",
+          "queue_misaligned"
+        ],
+        "contradict": [
+          "cutoff_verified"
+        ]
+      },
+      {
+        "id": "stockout",
+        "label": "Inventory unavailable",
+        "action": "reallocate_stock",
+        "support": [
+          "no_stock"
+        ],
+        "contradict": [
+          "stock_available"
+        ]
+      },
+      {
+        "id": "carrier_capacity",
+        "label": "Carrier capacity exhausted",
+        "action": "reserve_carrier_capacity",
+        "support": [
+          "carrier_full"
+        ],
+        "contradict": [
+          "carrier_available"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E501",
+        "title": "Customer orders",
+        "department": "Support",
+        "time": "10:15",
+        "text": "Seven orders paid before the advertised dispatch cutoff remained queued.",
+        "tags": [
+          "queue_misaligned"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E502",
+        "title": "Inventory snapshot",
+        "department": "Inventory",
+        "time": "10:24",
+        "text": "All seven SKUs are in stock with no reservations conflict.",
+        "tags": [
+          "stock_available"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E503",
+        "title": "Carrier capacity",
+        "department": "Logistics",
+        "time": "10:47",
+        "text": "Carrier reports unused dispatch slots for the afternoon.",
+        "tags": [
+          "carrier_available"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E504",
+        "title": "Configuration audit",
+        "department": "Order processing",
+        "time": "11:08",
+        "text": "Dispatch scheduler interprets a local cutoff using UTC; queue release is shifted.",
+        "tags": [
+          "cutoff_mismatch"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E510",
+        "title": "Paid order timestamps",
+        "department": "Order processing",
+        "time": "09:13",
+        "text": "Ten orders were captured before the published same-day dispatch cutoff.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E511",
+        "title": "Picking readiness log",
+        "department": "Warehouse",
+        "time": "09:27",
+        "text": "All ten orders were staged with required stock before the carrier departure.",
+        "tags": [
+          "stock_available"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E512",
+        "title": "Scheduled queue comparison",
+        "department": "Logistics",
+        "time": "10:06",
+        "text": "Actual release time uses an outdated 16:00 cutoff while the promised cutoff is 14:00.",
+        "tags": [
+          "cutoff_mismatch",
+          "queue_misaligned"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E513",
+        "title": "Carrier acceptance transcript",
+        "department": "Logistics",
+        "time": "10:13",
+        "text": "Carrier confirmed unused same-day capacity during the affected window.",
+        "tags": [
+          "carrier_available"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 7,
+      "cost": 145,
+      "minutes": 120
+    },
+    "benchmark": true
+  },
+  {
+    "id": "F-006",
+    "title": "Repeated battery returns",
+    "category": "Quality",
+    "priority": "High",
+    "description": "Returns cluster on a single shipment of wireless accessories.",
+    "hypotheses": [
+      {
+        "id": "batch_defect",
+        "label": "Manufacturing batch defect",
+        "action": "quarantine_incoming_batch",
+        "support": [
+          "batch_cluster",
+          "incoming_defects"
+        ],
+        "contradict": [
+          "batch_healthy"
+        ]
+      },
+      {
+        "id": "user_setup",
+        "label": "Setup instructions cause failures",
+        "action": "revise_customer_instructions",
+        "support": [
+          "setup_pattern"
+        ],
+        "contradict": [
+          "controlled_failure"
+        ]
+      },
+      {
+        "id": "shipment_damage",
+        "label": "Damage during transport",
+        "action": "review_carrier_handling",
+        "support": [
+          "shock_event"
+        ],
+        "contradict": [
+          "normal_shock"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E601",
+        "title": "Return pattern",
+        "department": "Support",
+        "time": "08:05",
+        "text": "Tickets reference one batch and identical unexpected shutdown symptoms.",
+        "tags": [
+          "batch_cluster"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E602",
+        "title": "Transport sensor report",
+        "department": "Logistics",
+        "time": "08:14",
+        "text": "No abnormal shock indications on affected parcels.",
+        "tags": [
+          "normal_shock"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E603",
+        "title": "Technical inspection",
+        "department": "Quality",
+        "time": "09:02",
+        "text": "Controlled setup reproduces the failure.",
+        "tags": [
+          "controlled_failure"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E604",
+        "title": "Batch inspection",
+        "department": "Quality",
+        "time": "09:49",
+        "text": "Retained batch samples show defective internal connectors.",
+        "tags": [
+          "incoming_defects"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E610",
+        "title": "Return reason export",
+        "department": "Support",
+        "time": "09:11",
+        "text": "Returns reference intermittent battery shutdown across multiple customers of the same product.",
+        "tags": [
+          "batch_cluster"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E611",
+        "title": "Product instructions audit",
+        "department": "Quality",
+        "time": "09:24",
+        "text": "Instructions list the expected charging sequence; the audit cannot alone identify a defect.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E612",
+        "title": "Bench reproduction record",
+        "department": "Quality",
+        "time": "10:06",
+        "text": "A controlled test reproduces the shutdown on unopened samples from the affected batch.",
+        "tags": [
+          "controlled_failure",
+          "incoming_defects"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E613",
+        "title": "Transport logger comparison",
+        "department": "Logistics",
+        "time": "10:12",
+        "text": "No unusual handling impact is found in the recorded sensor interval.",
+        "tags": [
+          "normal_shock"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 18,
+      "cost": 770,
+      "minutes": 84
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-007",
+    "title": "Invoice price mismatch",
+    "category": "Order processing",
+    "priority": "Medium",
+    "description": "Invoice shows a higher price than the confirmed checkout.",
+    "hypotheses": [
+      {
+        "id": "stale_price",
+        "label": "Invoice service used stale pricing cache",
+        "action": "refresh_invoice_cache",
+        "support": [
+          "price_version_mismatch",
+          "stale_cache"
+        ],
+        "contradict": [
+          "price_versions_match"
+        ]
+      },
+      {
+        "id": "tax_rule",
+        "label": "Incorrect tax calculation",
+        "action": "review_tax_calculation",
+        "support": [
+          "tax_delta"
+        ],
+        "contradict": [
+          "tax_matches"
+        ]
+      },
+      {
+        "id": "qty_error",
+        "label": "Quantity recorded incorrectly",
+        "action": "reconcile_order_quantity",
+        "support": [
+          "quantity_delta"
+        ],
+        "contradict": [
+          "quantity_matches"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E701",
+        "title": "Checkout and invoice",
+        "department": "Support",
+        "time": "10:04",
+        "text": "Final invoice differs from checkout; quantities and item identifiers match.",
+        "tags": [
+          "quantity_matches"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E702",
+        "title": "Tax reconciliation",
+        "department": "Order processing",
+        "time": "10:15",
+        "text": "Tax amount matches expected calculation.",
+        "tags": [
+          "tax_matches"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E703",
+        "title": "Billing price version",
+        "department": "Order processing",
+        "time": "10:45",
+        "text": "Invoice used the previous catalog price version.",
+        "tags": [
+          "price_version_mismatch"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E704",
+        "title": "Cache inspection",
+        "department": "Inventory",
+        "time": "11:10",
+        "text": "Price update failed to invalidate invoice cache.",
+        "tags": [
+          "stale_cache"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E710",
+        "title": "Checkout timestamp",
+        "department": "Order processing",
+        "time": "09:15",
+        "text": "Customer accepted checkout at 08:05; invoice was generated subsequently for the matching quantity.",
+        "tags": [
+          "quantity_matches"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E711",
+        "title": "Tax category table",
+        "department": "Finance",
+        "time": "09:26",
+        "text": "Tax categories and rates are equal for the checkout and invoiced item.",
+        "tags": [
+          "tax_matches"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E712",
+        "title": "Price cache history",
+        "department": "Order processing",
+        "time": "10:03",
+        "text": "Invoice service used version 18 while checkout had already loaded price version 19.",
+        "tags": [
+          "price_version_mismatch",
+          "stale_cache"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E713",
+        "title": "Invoice reproduction",
+        "department": "Finance",
+        "time": "10:12",
+        "text": "Loading current price version 19 reproduces the confirmed checkout amount.",
+        "tags": [
+          "stale_cache"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 6,
+      "cost": 96,
+      "minutes": 28
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-008",
+    "title": "Conflicting delivery reports",
+    "category": "Logistics",
+    "priority": "Low",
+    "description": "A customer reports missing goods, but handoff records are incomplete. Investigate without forcing a conclusion.",
+    "hypotheses": [
+      {
+        "id": "carrier_loss",
+        "label": "Parcel lost in carrier custody",
+        "action": "trace_carrier_handoff",
+        "support": [
+          "carrier_gap"
+        ],
+        "contradict": [
+          "delivered_verified"
+        ]
+      },
+      {
+        "id": "dispatch_error",
+        "label": "Parcel never dispatched",
+        "action": "audit_dispatch",
+        "support": [
+          "dispatch_gap"
+        ],
+        "contradict": [
+          "dispatch_verified"
+        ]
+      },
+      {
+        "id": "report_error",
+        "label": "Customer report inconsistent",
+        "action": "request_customer_confirmation",
+        "support": [
+          "confirmation_conflict"
+        ],
+        "contradict": [
+          "claim_verified"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E801",
+        "title": "Customer report",
+        "department": "Support",
+        "time": "16:00",
+        "text": "Customer says parcel has not arrived; no supporting delivery details yet.",
+        "tags": [],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E802",
+        "title": "Dispatch dashboard",
+        "department": "Logistics",
+        "time": "16:04",
+        "text": "Dashboard status is pending, without a signed handoff record.",
+        "tags": [],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E803",
+        "title": "Carrier response",
+        "department": "Logistics",
+        "time": "16:32",
+        "text": "Carrier cannot confirm custody until the next data sync.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E804",
+        "title": "Records review",
+        "department": "Quality",
+        "time": "16:45",
+        "text": "No signed custody or delivery evidence is available at this point.",
+        "tags": [],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E810",
+        "title": "Support follow-up",
+        "department": "Support",
+        "time": "09:18",
+        "text": "Customer recalls a delivery message but cannot identify the parcel number or delivery location.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E811",
+        "title": "Stock movement snapshot",
+        "department": "Warehouse",
+        "time": "09:32",
+        "text": "Warehouse summary does not include parcel-level handoff records for this interval.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E812",
+        "title": "Carrier investigation update",
+        "department": "Logistics",
+        "time": "10:05",
+        "text": "Carrier agent could not retrieve the signed handoff record; case remains open.",
+        "tags": [],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E813",
+        "title": "Evidence quality note",
+        "department": "Quality",
+        "time": "10:16",
+        "text": "No independent proof of shipment, loss, or delivery has been acquired.",
+        "tags": [],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 1,
+      "cost": 0,
+      "minutes": 45
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-009",
+    "title": "Orders routed to wrong depot",
+    "category": "Logistics",
+    "priority": "High",
+    "description": "Orders from district Z5 are repeatedly routed to depot D2 instead of D5, causing extra handoffs.",
+    "hypotheses": [
+      {
+        "id": "zone_table",
+        "label": "Outdated route-zone mapping",
+        "action": "refresh_zone_mapping",
+        "support": [
+          "zone_map_old",
+          "routing_version_mismatch",
+          "route_replay"
+        ],
+        "contradict": [
+          "zone_map_current"
+        ]
+      },
+      {
+        "id": "address_entry",
+        "label": "Customer address entry error",
+        "action": "verify_address",
+        "support": [
+          "address_conflict"
+        ],
+        "contradict": [
+          "address_confirmed"
+        ]
+      },
+      {
+        "id": "carrier_override",
+        "label": "Carrier override after assignment",
+        "action": "review_carrier_override",
+        "support": [
+          "carrier_override"
+        ],
+        "contradict": [
+          "route_created_upstream"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E901",
+        "title": "Customer addresses",
+        "department": "Support",
+        "time": "08:42",
+        "text": "All six customers confirm district Z5 and their submitted address.",
+        "tags": [
+          "address_confirmed"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E902",
+        "title": "Manifest assignment",
+        "department": "Logistics",
+        "time": "08:51",
+        "text": "Route planner assigned all six orders to D2 before carrier pickup.",
+        "tags": [
+          "route_created_upstream"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E903",
+        "title": "Depot coverage map",
+        "department": "Logistics",
+        "time": "09:01",
+        "text": "Current operating plan lists Z5 under depot D5.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E904",
+        "title": "Override journal",
+        "department": "Logistics",
+        "time": "09:10",
+        "text": "No manual override appears for the affected dispatch window.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E905",
+        "title": "Order location review",
+        "department": "Order processing",
+        "time": "09:28",
+        "text": "Order coordinates correspond to Z5, not D2.",
+        "tags": [
+          "address_confirmed"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E906",
+        "title": "Configuration version audit",
+        "department": "IT Operations",
+        "time": "10:03",
+        "text": "Planner is using zone map v12; dispatch policy was moved to v13 last week.",
+        "tags": [
+          "zone_map_old",
+          "routing_version_mismatch"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E907",
+        "title": "Routing replay",
+        "department": "Quality",
+        "time": "10:12",
+        "text": "Replaying anonymized Z5 orders against v13 sends all six to D5.",
+        "tags": [
+          "route_replay"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E908",
+        "title": "Policy change record",
+        "department": "IT Operations",
+        "time": "10:21",
+        "text": "Policy release v13 includes D5 assignment; failed cache refresh is documented.",
+        "tags": [
+          "routing_version_mismatch"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 6,
+      "cost": 108,
+      "minutes": 55
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-010",
+    "title": "Return refunds remain pending",
+    "category": "Returns",
+    "priority": "High",
+    "description": "Returned items were accepted, but customers have not received refunds after the expected processing window.",
+    "hypotheses": [
+      {
+        "id": "queue_event_missing",
+        "label": "Return acceptance event was not published",
+        "action": "replay_return_events",
+        "support": [
+          "event_gap",
+          "accepted_no_event",
+          "replay_success"
+        ],
+        "contradict": [
+          "event_delivered"
+        ]
+      },
+      {
+        "id": "payment_outage",
+        "label": "Payment gateway unavailable",
+        "action": "retry_gateway",
+        "support": [
+          "gateway_down"
+        ],
+        "contradict": [
+          "gateway_ok"
+        ]
+      },
+      {
+        "id": "return_rejected",
+        "label": "Returns were rejected",
+        "action": "review_return_eligibility",
+        "support": [
+          "return_rejected"
+        ],
+        "contradict": [
+          "return_accepted"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E1001",
+        "title": "Returns counter receipt",
+        "department": "Returns",
+        "time": "08:44",
+        "text": "Seven returns passed inspection and were accepted.",
+        "tags": [
+          "return_accepted"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1002",
+        "title": "Refund dashboard",
+        "department": "Finance",
+        "time": "08:55",
+        "text": "All seven remain at awaiting acceptance status.",
+        "tags": [
+          "accepted_no_event"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1003",
+        "title": "Payment health monitor",
+        "department": "Finance",
+        "time": "09:03",
+        "text": "Refund API health and successful unrelated refunds are recorded.",
+        "tags": [
+          "gateway_ok"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1004",
+        "title": "Warehouse scan summary",
+        "department": "Warehouse",
+        "time": "09:16",
+        "text": "Returned items were assigned accepted-return bin codes.",
+        "tags": [
+          "return_accepted"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1005",
+        "title": "Support ticket digest",
+        "department": "Support",
+        "time": "09:30",
+        "text": "Customers report no credit even though receipt numbers match.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1006",
+        "title": "Event queue audit",
+        "department": "IT Operations",
+        "time": "10:06",
+        "text": "Acceptance log entries lack outbound return.accepted messages after a failed queue deployment.",
+        "tags": [
+          "event_gap",
+          "accepted_no_event"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1007",
+        "title": "Sandbox replay record",
+        "department": "Finance",
+        "time": "10:14",
+        "text": "Replaying the missing event advances a test refund to pending gateway settlement.",
+        "tags": [
+          "replay_success"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1008",
+        "title": "Deployment rollback note",
+        "department": "IT Operations",
+        "time": "10:22",
+        "text": "Restoring publisher configuration resolves the missing event condition.",
+        "tags": [
+          "event_gap"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 7,
+      "cost": 315,
+      "minutes": 75
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-011",
+    "title": "Supplier shipment shortage",
+    "category": "Procurement",
+    "priority": "Medium",
+    "description": "A purchase order for 120 adapters arrived with 96 usable units. Find where the discrepancy arose.",
+    "hypotheses": [
+      {
+        "id": "supplier_shortpack",
+        "label": "Supplier packed fewer units than ASN",
+        "action": "request_supplier_reconciliation",
+        "support": [
+          "short_carton",
+          "asn_pack_conflict",
+          "supplier_count"
+        ],
+        "contradict": [
+          "pack_count_verified"
+        ]
+      },
+      {
+        "id": "receiving_miscount",
+        "label": "Receiving count entry incorrect",
+        "action": "recount_receipt",
+        "support": [
+          "count_mismatch"
+        ],
+        "contradict": [
+          "recount_confirmed"
+        ]
+      },
+      {
+        "id": "transit_loss",
+        "label": "Items lost during transport",
+        "action": "review_carrier_claim",
+        "support": [
+          "seal_break"
+        ],
+        "contradict": [
+          "seal_intact"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E1101",
+        "title": "Purchase order",
+        "department": "Procurement",
+        "time": "08:50",
+        "text": "PO-111 requested 120 units, supplier ASN claims 120.",
+        "tags": [],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1102",
+        "title": "Receiving count sheet",
+        "department": "Receiving",
+        "time": "09:02",
+        "text": "Receiver counts 96 usable units across four sealed cartons.",
+        "tags": [
+          "count_mismatch"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1103",
+        "title": "Seal photos",
+        "department": "Logistics",
+        "time": "09:11",
+        "text": "All four supplier seals match the outbound handoff.",
+        "tags": [
+          "seal_intact"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1104",
+        "title": "Independent recount",
+        "department": "Quality",
+        "time": "09:20",
+        "text": "A second employee confirms 96 units, no damage noted.",
+        "tags": [
+          "recount_confirmed"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1105",
+        "title": "Carton packing spec",
+        "department": "Procurement",
+        "time": "09:31",
+        "text": "Expected carton fill is 30 units per box.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1106",
+        "title": "Opened carton counts",
+        "department": "Receiving",
+        "time": "10:04",
+        "text": "Each carton contains 24, total 96, with void filler still in place.",
+        "tags": [
+          "short_carton",
+          "asn_pack_conflict"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1107",
+        "title": "Supplier packing log",
+        "department": "Procurement",
+        "time": "10:15",
+        "text": "Supplier's own scale and case log indicate 24 units per carton.",
+        "tags": [
+          "supplier_count"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1108",
+        "title": "ASN reconciliation",
+        "department": "Procurement",
+        "time": "10:24",
+        "text": "The supplier ASN was generated from planned quantity rather than actual confirmed pack count.",
+        "tags": [
+          "asn_pack_conflict"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 24,
+      "cost": 480,
+      "minutes": 65
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-012",
+    "title": "Valid warranty claims rejected",
+    "category": "Quality",
+    "priority": "Medium",
+    "description": "Newly sold monitors show an expired warranty in the claim portal, despite valid invoices.",
+    "hypotheses": [
+      {
+        "id": "serial_prefix",
+        "label": "Serial prefix assigned to wrong product generation",
+        "action": "repair_serial_mapping",
+        "support": [
+          "prefix_mismatch",
+          "wrong_generation",
+          "mapping_replay"
+        ],
+        "contradict": [
+          "prefix_verified"
+        ]
+      },
+      {
+        "id": "invoice_date",
+        "label": "Invoice date imported incorrectly",
+        "action": "correct_invoice_import",
+        "support": [
+          "date_error"
+        ],
+        "contradict": [
+          "date_verified"
+        ]
+      },
+      {
+        "id": "expired_warranty",
+        "label": "Customer warranty actually expired",
+        "action": "verify_eligibility",
+        "support": [
+          "expiry_valid"
+        ],
+        "contradict": [
+          "within_period"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E1201",
+        "title": "Warranty case sample",
+        "department": "Support",
+        "time": "08:36",
+        "text": "Three monitors sold in the last 30 days are rejected for expiry.",
+        "tags": [
+          "within_period"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1202",
+        "title": "Invoice export",
+        "department": "Finance",
+        "time": "08:49",
+        "text": "Sales dates match receipts and fall inside the coverage window.",
+        "tags": [
+          "date_verified"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1203",
+        "title": "Product serial scans",
+        "department": "Warehouse",
+        "time": "09:06",
+        "text": "Affected units share prefix M24-B across one receiving lot.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1204",
+        "title": "Coverage policy record",
+        "department": "Quality",
+        "time": "09:18",
+        "text": "Current monitor generation has the same 12-month coverage as shown on invoices.",
+        "tags": [
+          "within_period"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1205",
+        "title": "Claims portal response",
+        "department": "IT Operations",
+        "time": "09:27",
+        "text": "Lookup classifies the M24-B prefix under a discontinued generation.",
+        "tags": [
+          "wrong_generation"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1206",
+        "title": "Serial mapping table",
+        "department": "IT Operations",
+        "time": "10:02",
+        "text": "M24-B points to an obsolete model family rather than newly shipped M24 revision.",
+        "tags": [
+          "prefix_mismatch",
+          "wrong_generation"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1207",
+        "title": "Sandbox mapping replay",
+        "department": "Quality",
+        "time": "10:10",
+        "text": "With the corrected prefix, all three synthetic claim checks return eligible.",
+        "tags": [
+          "mapping_replay"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1208",
+        "title": "Lot verification",
+        "department": "Receiving",
+        "time": "10:19",
+        "text": "Manufacturer manifest confirms the M24-B prefix belongs to the new revision.",
+        "tags": [
+          "prefix_mismatch"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 3,
+      "cost": 195,
+      "minutes": 50
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-013",
+    "title": "Promotion applied to excluded items",
+    "category": "Order processing",
+    "priority": "Medium",
+    "description": "A limited discount is applied to excluded products; identify the rule causing the discrepancy.",
+    "hypotheses": [
+      {
+        "id": "rule_scope",
+        "label": "Campaign eligibility scope omitted category exclusions",
+        "action": "restore_campaign_scope",
+        "support": [
+          "scope_missing",
+          "excluded_rule_trace",
+          "scope_replay"
+        ],
+        "contradict": [
+          "scope_verified"
+        ]
+      },
+      {
+        "id": "manual_discount",
+        "label": "Agent entered manual discount",
+        "action": "audit_manual_override",
+        "support": [
+          "manual_override"
+        ],
+        "contradict": [
+          "no_override"
+        ]
+      },
+      {
+        "id": "catalog_category",
+        "label": "Catalog category is incorrect",
+        "action": "correct_catalog_category",
+        "support": [
+          "wrong_category"
+        ],
+        "contradict": [
+          "category_verified"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E1301",
+        "title": "Checkout comparison",
+        "department": "Order processing",
+        "time": "08:40",
+        "text": "Four excluded items received the campaign discount.",
+        "tags": [],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1302",
+        "title": "Catalog classification",
+        "department": "Inventory",
+        "time": "08:53",
+        "text": "All four SKUs are listed in the intended excluded category.",
+        "tags": [
+          "category_verified"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1303",
+        "title": "Manual adjustment journal",
+        "department": "Finance",
+        "time": "09:01",
+        "text": "No agent overrides appear in these orders.",
+        "tags": [
+          "no_override"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1304",
+        "title": "Promotion brief",
+        "department": "Marketing",
+        "time": "09:16",
+        "text": "The signed campaign excludes premium accessories.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1305",
+        "title": "Comparison cart",
+        "department": "Quality",
+        "time": "09:31",
+        "text": "Included and excluded items currently receive identical promotion logic.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1306",
+        "title": "Rule engine snapshot",
+        "department": "IT Operations",
+        "time": "10:01",
+        "text": "The production campaign scope lacks the excluded category predicate.",
+        "tags": [
+          "scope_missing",
+          "excluded_rule_trace"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1307",
+        "title": "Staging cart replay",
+        "department": "Quality",
+        "time": "10:09",
+        "text": "Restoring the exclusion prevents the discount on all four test SKUs.",
+        "tags": [
+          "scope_replay"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1308",
+        "title": "Change ticket audit",
+        "department": "Marketing",
+        "time": "10:18",
+        "text": "Category exclusion was present in approved campaign specifications.",
+        "tags": [
+          "scope_missing"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 4,
+      "cost": 88,
+      "minutes": 35
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-014",
+    "title": "Reserved stock sold twice",
+    "category": "Inventory",
+    "priority": "High",
+    "description": "A single unit is confirmed for two separate orders; investigate inventory reservations.",
+    "hypotheses": [
+      {
+        "id": "reservation_race",
+        "label": "Concurrent reservation lacked atomic update",
+        "action": "enforce_atomic_reservation",
+        "support": [
+          "same_unit_two_leases",
+          "stale_read",
+          "atomic_replay"
+        ],
+        "contradict": [
+          "reservation_serialized"
+        ]
+      },
+      {
+        "id": "count_drift",
+        "label": "Physical count overstates available units",
+        "action": "cycle_count_reconciliation",
+        "support": [
+          "physical_count_gap"
+        ],
+        "contradict": [
+          "physical_count_match"
+        ]
+      },
+      {
+        "id": "manual_release",
+        "label": "Reservation manually released",
+        "action": "review_manual_release",
+        "support": [
+          "manual_release"
+        ],
+        "contradict": [
+          "no_manual_release"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E1401",
+        "title": "Order fulfillment failure",
+        "department": "Support",
+        "time": "08:53",
+        "text": "Two valid paid orders reference the final unit; one cannot be fulfilled.",
+        "tags": [],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1402",
+        "title": "Cycle-count sample",
+        "department": "Inventory",
+        "time": "09:05",
+        "text": "Physical count and initial available count were both one.",
+        "tags": [
+          "physical_count_match"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1403",
+        "title": "Operator access journal",
+        "department": "Warehouse",
+        "time": "09:16",
+        "text": "No manual release or adjustment recorded.",
+        "tags": [
+          "no_manual_release"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1404",
+        "title": "Inventory API timing",
+        "department": "IT Operations",
+        "time": "09:24",
+        "text": "Both reservation calls arrived within the same 100 ms window.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1405",
+        "title": "Reservation lease export",
+        "department": "Inventory",
+        "time": "09:35",
+        "text": "Two distinct lease identifiers point to one inventory unit.",
+        "tags": [
+          "same_unit_two_leases"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1406",
+        "title": "Transaction trace",
+        "department": "IT Operations",
+        "time": "10:04",
+        "text": "Both requests read availability=1 before either update committed.",
+        "tags": [
+          "stale_read",
+          "same_unit_two_leases"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1407",
+        "title": "Concurrent simulation",
+        "department": "Quality",
+        "time": "10:14",
+        "text": "With a conditional atomic decrement, the synthetic replay approves only one order.",
+        "tags": [
+          "atomic_replay"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1408",
+        "title": "Stock audit confirmation",
+        "department": "Inventory",
+        "time": "10:24",
+        "text": "Final unit is physically present; there is no phantom quantity.",
+        "tags": [
+          "physical_count_match"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 2,
+      "cost": 210,
+      "minutes": 45
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-015",
+    "title": "Label printing stops at one station",
+    "category": "Warehouse",
+    "priority": "High",
+    "description": "Packing station P3 cannot print labels while other stations continue normally.",
+    "hypotheses": [
+      {
+        "id": "queue_binding",
+        "label": "Printer queue bound to retired device",
+        "action": "rebind_print_queue",
+        "support": [
+          "retired_endpoint",
+          "binding_mismatch",
+          "test_print_pass"
+        ],
+        "contradict": [
+          "binding_correct"
+        ]
+      },
+      {
+        "id": "carrier_api",
+        "label": "Carrier label API outage",
+        "action": "retry_label_api",
+        "support": [
+          "api_down"
+        ],
+        "contradict": [
+          "api_healthy"
+        ]
+      },
+      {
+        "id": "consumables",
+        "label": "Printer out of paper or toner",
+        "action": "replace_consumables",
+        "support": [
+          "out_of_media"
+        ],
+        "contradict": [
+          "media_present"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E1501",
+        "title": "Station incident log",
+        "department": "Warehouse",
+        "time": "08:30",
+        "text": "P3 shows spool error; P1 and P2 print successfully.",
+        "tags": [],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1502",
+        "title": "Carrier service health",
+        "department": "Logistics",
+        "time": "08:41",
+        "text": "Carrier labels are generated successfully for P1 and P2.",
+        "tags": [
+          "api_healthy"
+        ],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1503",
+        "title": "Consumable sensor",
+        "department": "Warehouse",
+        "time": "08:52",
+        "text": "P3 tray loaded; test page from printer panel succeeds.",
+        "tags": [
+          "media_present"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1504",
+        "title": "Device replacement ticket",
+        "department": "IT Operations",
+        "time": "09:07",
+        "text": "P3 printer changed yesterday after a maintenance ticket.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1505",
+        "title": "Job queue listing",
+        "department": "IT Operations",
+        "time": "09:18",
+        "text": "Spool submissions are waiting at a device identifier no longer visible.",
+        "tags": [
+          "retired_endpoint"
+        ],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1506",
+        "title": "Binding audit",
+        "department": "IT Operations",
+        "time": "10:01",
+        "text": "P3 profile still names retired printer PR-03A; active printer is PR-03B.",
+        "tags": [
+          "binding_mismatch",
+          "retired_endpoint"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1507",
+        "title": "Controlled print retry",
+        "department": "Quality",
+        "time": "10:12",
+        "text": "Sandbox queue with PR-03B prints the sample label.",
+        "tags": [
+          "test_print_pass"
+        ],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1508",
+        "title": "Warehouse media check",
+        "department": "Warehouse",
+        "time": "10:23",
+        "text": "Tray and consumable readings remain normal.",
+        "tags": [
+          "media_present"
+        ],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 13,
+      "cost": 80,
+      "minutes": 40
+    },
+    "benchmark": false
+  },
+  {
+    "id": "F-016",
+    "title": "Unexplained packing-list variance",
+    "category": "Procurement",
+    "priority": "Medium",
+    "description": "Supplier item identities differ between two partial documents, with missing physical inspection evidence.",
+    "hypotheses": [
+      {
+        "id": "supplier_substitution",
+        "label": "Supplier substituted incorrect product",
+        "action": "request_supplier_inspection",
+        "support": [
+          "substitution_confirmed"
+        ],
+        "contradict": [
+          "product_match"
+        ]
+      },
+      {
+        "id": "catalog_alias",
+        "label": "Catalog SKU alias mismatch",
+        "action": "review_alias_mapping",
+        "support": [
+          "alias_conflict"
+        ],
+        "contradict": [
+          "alias_verified"
+        ]
+      },
+      {
+        "id": "document_typo",
+        "label": "Packing list contains clerical error",
+        "action": "reconcile_documents",
+        "support": [
+          "typing_confirmed"
+        ],
+        "contradict": [
+          "document_verified"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "id": "E1601",
+        "title": "Incomplete supplier ASN",
+        "department": "Procurement",
+        "time": "08:15",
+        "text": "ASN lists product A-16 but lacks serial or lot identifiers.",
+        "tags": [],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1602",
+        "title": "Partial packing list",
+        "department": "Receiving",
+        "time": "08:28",
+        "text": "A cropped document shows A-16B, with quantity field unreadable.",
+        "tags": [],
+        "phase": "base",
+        "initial": true
+      },
+      {
+        "id": "E1603",
+        "title": "Warehouse hold journal",
+        "department": "Warehouse",
+        "time": "08:41",
+        "text": "Cartons placed on hold pending physical inspection.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1604",
+        "title": "Catalog snapshot",
+        "department": "Inventory",
+        "time": "08:56",
+        "text": "System lists both A-16 and A-16B, but alias history is missing.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1605",
+        "title": "Supplier correspondence",
+        "department": "Procurement",
+        "time": "09:17",
+        "text": "Supplier requests full document and carton photographs before responding.",
+        "tags": [],
+        "phase": "base",
+        "initial": false
+      },
+      {
+        "id": "E1606",
+        "title": "Document scan update",
+        "department": "Quality",
+        "time": "10:02",
+        "text": "Second document is also incomplete and has no verified lot identifiers.",
+        "tags": [],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1607",
+        "title": "Inspection scheduling record",
+        "department": "Receiving",
+        "time": "10:15",
+        "text": "Physical opening scheduled but not yet completed.",
+        "tags": [],
+        "phase": "late",
+        "initial": false
+      },
+      {
+        "id": "E1608",
+        "title": "Evidence review memo",
+        "department": "Quality",
+        "time": "10:28",
+        "text": "No verified serial mapping, actual item inspection, or clerical correction is available.",
+        "tags": [],
+        "phase": "late",
+        "initial": false
+      }
+    ],
+    "impact": {
+      "orders": 9,
+      "cost": 135,
+      "minutes": 60
+    },
+    "benchmark": false
+  }
+]

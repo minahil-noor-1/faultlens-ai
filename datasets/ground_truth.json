@@ -1,0 +1,18 @@
+{
+  "F-001": "label_swap",
+  "F-002": "duplicate_receipt",
+  "F-003": "retry_duplicate",
+  "F-004": "packaging_gap",
+  "F-005": "cutoff_error",
+  "F-006": "batch_defect",
+  "F-007": "stale_price",
+  "F-008": "unknown",
+  "F-009": "zone_table",
+  "F-010": "queue_event_missing",
+  "F-011": "supplier_shortpack",
+  "F-012": "serial_prefix",
+  "F-013": "rule_scope",
+  "F-014": "reservation_race",
+  "F-015": "queue_binding",
+  "F-016": "unknown"
+}

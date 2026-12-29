@@ -1,0 +1,33 @@
+case_id,factor,baseline_diagnosis,intervention_diagnosis,baseline_correct,intervention_correct,correctness_delta,baseline_action,intervention_action,observed_delta,steps_delta,tools_delta
+F-001,late_evidence,Incorrect item picked,Receiving barcode labels swapped,False,True,1,simulated_applied,simulated_applied,3,4,4
+F-001,reflection,Incorrect item picked,Receiving barcode labels swapped,False,True,1,not_executed,simulated_applied,0,4,2
+F-002,late_evidence,Duplicate receipt transaction,Duplicate receipt transaction,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-002,reflection,Duplicate receipt transaction,Duplicate receipt transaction,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-003,late_evidence,Order retry created duplicate fulfillment,Order retry created duplicate fulfillment,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-003,reflection,Order retry created duplicate fulfillment,Order retry created duplicate fulfillment,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-004,late_evidence,Insufficient packaging protection,Insufficient packaging protection,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-004,reflection,Insufficient packaging protection,Insufficient packaging protection,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-005,late_evidence,Incorrect dispatch cutoff configuration,Incorrect dispatch cutoff configuration,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-005,reflection,Incorrect dispatch cutoff configuration,Incorrect dispatch cutoff configuration,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-006,late_evidence,Manufacturing batch defect,Manufacturing batch defect,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-006,reflection,Manufacturing batch defect,Manufacturing batch defect,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-007,late_evidence,Invoice service used stale pricing cache,Invoice service used stale pricing cache,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-007,reflection,Invoice service used stale pricing cache,Invoice service used stale pricing cache,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-008,late_evidence,Insufficient evidence,Insufficient evidence,True,True,0,pending_evidence,pending_evidence,3,0,3
+F-008,reflection,Insufficient evidence,Insufficient evidence,True,True,0,pending_evidence,pending_evidence,0,0,0
+F-009,late_evidence,Insufficient evidence,Outdated route-zone mapping,False,True,1,pending_evidence,simulated_applied,3,3,4
+F-009,reflection,Insufficient evidence,Outdated route-zone mapping,False,True,1,not_executed,simulated_applied,0,3,1
+F-010,late_evidence,Return acceptance event was not published,Return acceptance event was not published,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-010,reflection,Return acceptance event was not published,Return acceptance event was not published,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-011,late_evidence,Insufficient evidence,Supplier packed fewer units than ASN,False,True,1,pending_evidence,simulated_applied,3,3,4
+F-011,reflection,Insufficient evidence,Supplier packed fewer units than ASN,False,True,1,not_executed,simulated_applied,0,3,1
+F-012,late_evidence,Serial prefix assigned to wrong product generation,Serial prefix assigned to wrong product generation,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-012,reflection,Serial prefix assigned to wrong product generation,Serial prefix assigned to wrong product generation,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-013,late_evidence,Insufficient evidence,Campaign eligibility scope omitted category exclusions,False,True,1,pending_evidence,simulated_applied,3,3,4
+F-013,reflection,Insufficient evidence,Campaign eligibility scope omitted category exclusions,False,True,1,not_executed,simulated_applied,0,3,1
+F-014,late_evidence,Concurrent reservation lacked atomic update,Concurrent reservation lacked atomic update,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-014,reflection,Concurrent reservation lacked atomic update,Concurrent reservation lacked atomic update,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-015,late_evidence,Printer queue bound to retired device,Printer queue bound to retired device,True,True,0,simulated_applied,simulated_applied,3,0,3
+F-015,reflection,Printer queue bound to retired device,Printer queue bound to retired device,True,True,0,simulated_applied,simulated_applied,0,0,0
+F-016,late_evidence,Insufficient evidence,Insufficient evidence,True,True,0,pending_evidence,pending_evidence,3,0,3
+F-016,reflection,Insufficient evidence,Insufficient evidence,True,True,0,pending_evidence,pending_evidence,0,0,0

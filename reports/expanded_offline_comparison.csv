@@ -1,0 +1,8 @@
+mode,attempted,completed,failed,accuracy,agreement,seconds,steps,tools,calls,decisions,prompt_tokens,completion_tokens,validator_pass,grounding,improvement_rate,actual_models
+direct,48,48,0,0.938,1.0,0.000108,1,0,0,1,,,0.938,1.0,0,[]
+cot,48,48,0,1,1.0,9.9e-05,1,0,0,1,,,1,1.0,0,[]
+few_shot,48,48,0,1,1.0,0.000101,1,0,0,1,,,1,1.0,0,[]
+self_consistency,48,48,0,1,1.0,0.000249,3,0,0,3,,,1,1.0,0,[]
+tot,48,48,0,1,1.0,0.000313,6,5,0,1,,,1,1.0,0,[]
+react,48,48,0,1,1.0,0.000192,2,1,0,2,,,1,1.0,0,[]
+react_reflection,48,48,0,1,1.0,0.000229,3,1,0,3,,,1,1.0,0,[]
