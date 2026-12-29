@@ -18,5 +18,69 @@
     "hypothesis": "unknown",
     "summary": "Neither origin nor timing of the damage is established.",
     "decision": "Request inspection and handoff evidence; abstain until corroborated."
+  },
+  {
+    "incident": "Document approval notification failed",
+    "evidence": [
+      "approval is pending",
+      "email gateway delivered the notification",
+      "role mapping points to a retired group"
+    ],
+    "hypothesis": "routing configuration",
+    "summary": "Delivery confirms notification transport; the obsolete role mapping explains the unresolved assignment.",
+    "decision": "Review group assignment before reissuing notifications."
+  },
+  {
+    "incident": "A gauge displays an unexpected measurement",
+    "evidence": [
+      "one measurement outside tolerance",
+      "reference artifact agrees with an independent gauge"
+    ],
+    "hypothesis": "unknown",
+    "summary": "The reference check does not establish whether the underlying item or the first reading caused the discrepancy.",
+    "decision": "Request a repeat measurement of the same item."
+  },
+  {
+    "incident": "Duplicate service tickets created",
+    "evidence": [
+      "same external request identifier",
+      "two retry executions",
+      "only one original submission"
+    ],
+    "hypothesis": "missing retry deduplication",
+    "summary": "Both tickets share one submission and differ only in retry execution.",
+    "decision": "Validate an idempotency guard in a controlled test."
+  },
+  {
+    "incident": "Configuration update produces a different display",
+    "evidence": [
+      "source value unchanged",
+      "old and new renderer use different format rules"
+    ],
+    "hypothesis": "format configuration mismatch",
+    "summary": "Preserved source value rules against data tampering; renderer configuration is the supported lead.",
+    "decision": "Compare the effective format specification with an independent reference."
+  },
+  {
+    "incident": "A conference registration shows the wrong room assignment",
+    "evidence": [
+      "registration submitted with room A",
+      "scheduler retained an earlier seating plan",
+      "updated seating plan assigns room B to the same session"
+    ],
+    "hypothesis": "stale scheduling configuration",
+    "summary": "The request and room plan refer to the same session; the outdated scheduler state supports a stale configuration rather than an incorrect submission.",
+    "decision": "Compare scheduler revision to the approved seating plan and replay assignment."
+  },
+  {
+    "incident": "A laboratory sample has no recorded handoff",
+    "evidence": [
+      "one handwritten collection reference",
+      "missing receiving log",
+      "no independent custody confirmation"
+    ],
+    "hypothesis": "unknown",
+    "summary": "The available evidence does not identify whether the sample was lost, transferred without a scan or not collected.",
+    "decision": "Request a verified custody record and withhold attribution."
   }
 ]

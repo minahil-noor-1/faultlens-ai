@@ -6,17 +6,17 @@ const ACTIVE=['queued','running'];
 const pretty=(s:any)=>String(s||'').replaceAll('_',' ');
 const EMPTY:Data[]=[];
 const NODES=[
- {id:'environment',name:'Evidence environment',role:'Records & events',x:360,y:50,color:'var(--blue)',icon:Database},
- {id:'investigator',name:'Evidence investigator',role:'Collect evidence',x:132,y:153,color:'var(--cyan)',icon:Search},
- {id:'analyst',name:'Root cause analyst',role:'Evaluate hypotheses',x:588,y:153,color:'var(--purple)',icon:BrainCircuit},
- {id:'orchestrator',name:'Shared state',role:'LangGraph orchestrator',x:360,y:224,color:'var(--blue)',icon:Network},
- {id:'planner',name:'Resolution planner',role:'Propose mitigation',x:132,y:328,color:'var(--amber)',icon:Workflow},
- {id:'critic',name:'Critical evaluator',role:'Review & reflect',x:588,y:328,color:'var(--green)',icon:ShieldCheck}
+ {id:'environment',name:'Evidence environment',role:'Records & events',x:360,y:50,color:'var(--agent-environment)',icon:Database},
+ {id:'investigator',name:'Evidence investigator',role:'Collect evidence',x:132,y:153,color:'var(--agent-investigator)',icon:Search},
+ {id:'analyst',name:'Root cause analyst',role:'Evaluate hypotheses',x:588,y:153,color:'var(--agent-analyst)',icon:BrainCircuit},
+ {id:'orchestrator',name:'Shared state',role:'LangGraph orchestrator',x:360,y:224,color:'var(--agent-environment)',icon:Network},
+ {id:'planner',name:'Resolution planner',role:'Propose mitigation',x:132,y:328,color:'var(--agent-planner)',icon:Workflow},
+ {id:'critic',name:'Critical evaluator',role:'Review & reflect',x:588,y:328,color:'var(--agent-critic)',icon:ShieldCheck}
 ];
 const NODE_BY_ID=Object.fromEntries(NODES.map(n=>[n.id,n]));
 const nameOf=(id:string)=>NODE_BY_ID[id]?.name||(id==='all'?'All agents':pretty(id));
-const KIND_COLORS:Record<string,string>={working:'var(--blue)',decision:'var(--purple)',action:'var(--amber)',observation:'var(--cyan)',adaptation:'var(--amber)',reflection:'var(--green)',revision:'var(--purple)',memory:'var(--green)',branch:'var(--purple)',reasoning:'var(--purple)',message:'var(--cyan)',stop:'var(--green)'};
-const labelOf=(event:Data)=>({working:'Agent invocation',decision:'Agent decision',action:'Tool request',observation:'Evidence observed',adaptation:'New evidence broadcast',reflection:'Critic feedback',revision:'Revised decision',memory:'Memory operation',branch:'Hypothesis branch',reasoning:'Reasoning operation',message:'Agent message',stop:'Workflow stop'} as Record<string,string>)[event.kind]||pretty(event.kind);
+const KIND_COLORS:Record<string,string>={provider_retry:'var(--amber)',retrieval:'var(--agent-investigator)',method:'var(--purple)',react_step:'var(--amber)',working:'var(--blue)',decision:'var(--purple)',action:'var(--amber)',observation:'var(--agent-investigator)',adaptation:'var(--amber)',reflection:'var(--green)',revision:'var(--purple)',memory:'var(--green)',branch:'var(--purple)',reasoning:'var(--purple)',message:'var(--agent-investigator)',stop:'var(--green)'};
+const labelOf=(event:Data)=>({provider_retry:'Provider recovery',retrieval:'Local retrieval',method:'Reasoning pass',react_step:'ReAct iteration',working:'Agent invocation',decision:'Agent decision',action:'Tool request',observation:'Evidence observed',adaptation:'New evidence broadcast',reflection:'Critic feedback',revision:'Revised decision',memory:'Memory operation',branch:'Hypothesis branch',reasoning:'Reasoning operation',message:'Agent message',stop:'Workflow stop'} as Record<string,string>)[event.kind]||pretty(event.kind);
 export function usePlayback(job:Data|null) {
  const id=job?.id||'';
  const events:Data[]=job?.events?.length?job.events:job?.result?.trace||EMPTY;
@@ -92,6 +92,10 @@ function EventDetails({event}:{event:Data}){
  if(d.issues?.length)put('Feedback',d.issues.join(' · '))
  if(d.before&&d.after){put('Previous',d.before.label);put('Revised',d.after.label)}
  if(d.episodes?.length)put('Memory retrieved',d.episodes.map((x:Data)=>x.title).join(', '))
+ if(d.query)put('Retrieval query',d.query)
+ if(d.hits?.length)put('Ranked matches',d.hits.map((x:Data)=>x.id+' · '+x.title).join(' | '))
+ if(d.attempt)put('Provider attempt',d.attempt+' · '+d.status)
+ if(d.reason)put('Recovery reason',d.reason)
  if(d.episode_id)put('Episode',d.episode_id)
  if(d.execution&&d.execution.provider!=='demo')put('Model',d.execution.actual_model||d.execution.requested_model)
  return <div className="flow-detail-grid">{rows.map((row,i)=><div key={i}><small>{row.label}</small><p>{row.value}</p></div>)}</div>

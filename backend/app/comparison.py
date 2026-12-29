@@ -1,5 +1,6 @@
 """Controlled paired investigations; the baseline and intervention differ in one flag."""
 FACTORS = {
+    "rag": ("rag", "Local retrieval disabled", "Local retrieval enabled"),
     "late_evidence": ("inject_event", "Late evidence withheld", "Late evidence released"),
     "reflection": ("reflect", "Revision disabled", "Revision enabled"),
 }
@@ -10,7 +11,7 @@ def arms(request):
         "case_id": request["case_id"], "mode": request["mode"],
         "provider": request["provider"], "model": request.get("model"),
         "execution": "investigation", "fixed": False, "memory": False,
-        "inject_event": True, "reflect": True,
+        "inject_event": True, "reflect": True, "rag":request.get("rag",True),
         "seed": request.get("seed", 42), "budget": request.get("budget", 40)
     }
     return [("baseline", baseline, {**common, flag: False}),
@@ -24,7 +25,7 @@ def compare(rows):
     a, b = completed["baseline"], completed["intervention"]
     am, bm = a["metrics"], b["metrics"]
     keys = ("seconds", "reasoning_steps", "tool_calls", "llm_calls", "observed_count",
-            "grounding_precision", "prompt_tokens", "completion_tokens")
+            "rag_retrievals", "grounding_precision", "prompt_tokens", "completion_tokens")
     delta = {k: round(bm[k] - am[k], 6) if am.get(k) is not None and bm.get(k) is not None else None for k in keys}
     aa = {r["id"] for r in a["observed"]}
     bb = {r["id"] for r in b["observed"]}

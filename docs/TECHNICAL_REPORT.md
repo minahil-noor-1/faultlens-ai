@@ -1,66 +1,53 @@
-# FaultLens AI — Technical report
+# FaultLens AI v1.3.2 — Technical report
 
-## Problem and objective
-Operational incidents often have ambiguous, distributed evidence. A direct explanation may be convincing but unsupported. FaultLens is a synthetic e-commerce investigation simulator that separates evidence collection, root-cause analysis, resolution selection and independent validation. Its objectives are to operationalize seven reasoning mechanisms, demonstrate agent interaction and adaptation, preserve verified experience, and evaluate correctness against controlled case labels.
+## Objective and architecture
+FaultLens is a synthetic operational incident investigation simulator. Four role-specific decision-making agents (investigator, analyst, planner and independent critic) collaborate over bounded LangGraph state; an independent evaluator scores results against hidden synthetic labels. FastAPI serves the React/TypeScript frontend and SQLite stores verified episodes, runs, benchmarks and intervention comparisons. The workflow permits up to two revisions after review. Scheduled late audit evidence is gated until the event. Corrective actions are simulated only.
 
-## Architecture and implementation
-The React/TypeScript interface invokes a local FastAPI backend. Version 1.2 extends the paced visual execution studio that observes actual backend events and displays current agent activity, message transfers, evidence, decisions and review feedback. Playback controls act only on presentation and do not alter computation or evaluation timing. A LangGraph workflow executes four independent role-specific decisions with a shared state, typed direct messages and broadcast events. Agents select accessible evidence records and hypothesis IDs from an allowlist. The simulator releases late evidence after a provisional plan, and the critic can reject decisions and request two revisions. Tools execute against synthetic data. The evaluator-only ground truth is separate from agent prompts and tool results. SQLite stores execution traces and verified episodes. A hosted-model adapter supports Groq and OpenRouter through their chat APIs; the offline rule engine is explicitly separate.
+Version 1.3 adds local BM25 retrieval, 36 new scenarios, robust provider-output validation and bounded retries, method-specific output views, clear chronological communications, an explicit feedback-loop audit and an optional two-pass reasoning lab adaptation experiment. Version 1.3.1 introduces the Mineral Sage light/dark palette and a moderate data expansion. Version 1.3.2 adds eight selectable palette families, each paired with light and dark mode, separate persisted appearance settings and coordinated semantic color tokens. Developer attribution, datasets and all existing functionality are retained. Agent playback shows actual emitted events; its speed never changes the measured execution time.
 
-See architecture.png and ARCHITECTURE.md for the system diagram; REQUIREMENTS_MAPPING.md for detailed assessment coverage; REASONING_METHODS.md for method-specific mechanisms and stopping conditions.
+## Data design
+- 60 synthetic incidents: all 52 prior cases retained and eight new operational scenarios.
+- 675 evidence records, 220 late-arriving records.
+- Eight separate few-shot worked examples and 40 synthetic procedure documents.
+- Original core benchmark F-001–F-005 is preserved; six cases are deliberately inconclusive.
+- New hypothesis IDs are neutral and ordered independently of the answer. The expansion is reproducible via scripts/expand_dataset.py. No real company data or external corpus is claimed. New cases share a controlled evidence-release design and are not independent real-world samples.
 
-## Experimental setup
-The original five core cases F-001–F-005 and an expanded set of all 16 synthetic incidents (131 records including 48 late records), seven methods, three repetitions each, identical fixed evidence packets, no episodic memory. Few-shot examples are distinct from the evaluation cases. Exact root-cause ID matching measures correctness. Citation validity tests whether cited IDs were observed; validator checks whether citations support a diagnosis and whether contradictions or better alternatives exist. Consistency is the mean per-case modal prediction fraction over repeated runs. Steps include decision and ToT traversal increments; tool and LLM calls are reported separately. Timing is measured using the monotonic performance counter. Offline tests use explicit rules, not prompts, so results below are functional algorithm validation **not LLM performance**.
+## Retrieval and resilient execution
+Local BM25 ranks only currently available, unobserved records of the selected incident. Agents retrieve specific records before citing them. Procedure text is retrieved from knowledge.json, not the evaluator-only ground truth. Hosted requests include retrieved guidance as context (retrieval-augmented generation); offline agents use lexical ranking plus deterministic rules (retrieval-augmented rule simulation, not language generation). Observed case records, retrieval hits, procedure citations and scores are identifiable. Disable retrieval via a control or use paired interventions.
 
-## Actual local offline results
+The provider adapter validates task-specific JSON fields, supports complete fenced/prose-wrapped objects, requests JSON mode where supported, retries unsupported modes and transient failures, and increases token allowance for truncated responses. Four attempts are the maximum; no diagnosis is invented after exhaustion. The UI exposes recovery events and same-model retry or an explicitly new offline run. Calls record actual model ID and available usage; failed attempts without usage make totals unavailable rather than zero. Hard authentication failures and long quota delays are explicit. Groq GPT-OSS uses low reasoning effort where supported (Groq API documentation: https://console.groq.com/docs/api-reference). Actual live provider availability is not guaranteed.
 
-### Original core benchmark (105 runs)
+## Experimental method
+The original five held-out cases and the expanded 60-case set were executed with seven reasoning methods, three repetitions each, fixed identical evidence, memory disabled and the same local retrieval configuration. Correctness is exact synthetic root-cause match; citation validity measures observed IDs, while the rule validator checks semantic support, contradictions and alternatives. Consistency is the per-case modal prediction fraction. Execution time uses the monotonic clock. The offline simulator is not an LLM: CoT and few-shot use the same underlying explicit evidence checks, with different prompt inputs only in hosted mode. No private model chain-of-thought is displayed.
 
-| Method | Completed | Accuracy | Agreement | Mean seconds | Mean steps | Mean tool calls | LLM calls |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Input–Output | 15/15 | 80.0% | 100% | 0.000065 | 1 | 0 | 0 |
-| Zero-shot CoT | 15/15 | 100.0% | 100% | 0.000055 | 1 | 0 | 0 |
-| Few-shot CoT | 15/15 | 100.0% | 100% | 0.000072 | 1 | 0 | 0 |
-| CoT + Self-Consistency | 15/15 | 100.0% | 100% | 0.000142 | 3 | 0 | 0 |
-| Tree of Thought | 15/15 | 100.0% | 100% | 0.000180 | 6 | 5 | 0 |
-| ReAct | 15/15 | 100.0% | 100% | 0.000114 | 2 | 1 | 0 |
-| ReAct + Reflection | 15/15 | 100.0% | 100% | 0.000139 | 3 | 1 | 0 |
+### Expanded offline results
+| Method | Completed | Accuracy | Mean steps | Mean tools | Mean LLM requests |
+|---|---:|---:|---:|---:|---:|
+| Input–Output | 180/180 | 91.7% | 1 | 1 | 0 |
+| Zero-shot CoT | 180/180 | 100.0% | 1 | 1 | 0 |
+| Few-shot CoT | 180/180 | 100.0% | 1 | 1 | 0 |
+| Self-Consistency | 180/180 | 100.0% | 3 | 1 | 0 |
+| Tree of Thought | 180/180 | 100.0% | 6 | 6 | 0 |
+| ReAct | 180/180 | 100.0% | 2 | 2 | 0 |
+| ReAct + Reflection | 180/180 | 100.0% | 3 | 2 | 0 |
 
-### Expanded benchmark (336 runs, inclusive of core)
+The 1260 executions include 105 original-core executions. The high scores reflect intentionally designed synthetic data and aligned rules, not real-world accuracy or LLM prompt performance. Full data and metrics are in reports/expanded_offline_benchmark.json and the CSV summaries. Timing varies across machines.
 
-| Method | Completed | Accuracy | Agreement | Mean seconds | Mean steps | Mean tool calls | LLM calls |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Input–Output | 48/48 | 93.8% | 100% | 0.000059 | 1 | 0 | 0 |
-| Zero-shot CoT | 48/48 | 100.0% | 100% | 0.000054 | 1 | 0 | 0 |
-| Few-shot CoT | 48/48 | 100.0% | 100% | 0.000065 | 1 | 0 | 0 |
-| CoT + Self-Consistency | 48/48 | 100.0% | 100% | 0.000144 | 3 | 0 | 0 |
-| Tree of Thought | 48/48 | 100.0% | 100% | 0.000193 | 6 | 5 | 0 |
-| ReAct | 48/48 | 100.0% | 100% | 0.000113 | 2 | 1 | 0 |
-| ReAct + Reflection | 48/48 | 100.0% | 100% | 0.000129 | 3 | 1 | 0 |
+## Dynamic feedback and memory
+All 60 full adaptive investigations matched synthetic labels and passed the independent validator. Fifty-four authorized a simulated corrective action and six withheld action pending additional evidence. F-001 initially attributes the wrong keyboard to picking; later audit evidence supports label misapplication. The independent critic requests revision; the revised diagnosis and plan are verified before simulated action. Replaying F-001 with episodic memory enabled retrieves a verified episode and changes the first query. Memory remains a lead rather than proof and is disabled in benchmarks and paired comparisons.
 
-All 336 offline executions completed. A separate set of 16 full adaptive ReAct + Reflection investigations all completed and matched their synthetic labels; 14 simulated an approved corrective action and 2 correctly withheld action pending additional evidence (see dynamic_offline_summary.csv). The direct rule ignores contradiction penalties and misdiagnoses the intentionally conflicting barcode case. The structured modes use support and contradiction checks. Few-shot and zero-shot are equivalent in offline rules; their prompt effectiveness can only be compared with a hosted model. ToT and ReAct incurred more tool/step cost; this synthetic dataset is small and strongly aligned with the provided rules, so 100% is not evidence that any reasoning approach generalizes to real-world incidents.
+A separate lab adaptation mode runs a selected reasoning mechanism before and after releasing late evidence. The display distinguishes the environmental change (adaptation), independent critique (reflection), subsequent reasoning pass and outcome. Self-consistency is distinct: three independent attempts aggregate votes without learning from one another.
 
-## Dynamic feedback and memory demonstration
-Case F-001:
-- Initial diagnosis: **Incorrect item picked** (incorrect).
-- Final diagnosis: **Receiving barcode labels swapped** (matches synthetic ground truth).
-- Corrective action: quarantine_and_relabel (simulated_applied).
-- Rounds: 2; decision steps: 13; tools: 11.
-- The new receiving audit contradicted picking error and supported label misapplication. Independent review returned actionable feedback; the analyst revised the finding. This distinguishes adaptation (new observation), reflection (critique and revision), and self-consistency (independent voting).
-- The verified outcome was stored. A subsequent run retrieved 1 episode(s); it selected a Quality-department record before the carrier evidence, demonstrating retrieval influence rather than memorized proof.
-- F-008 and F-016 illustrate abstention when evidence is insufficient and no simulated action is authorized.
+## Controlled interventions
+| Factor | Pairs | Baseline correct | Intervention correct | Improved pairs |
+|---|---:|---:|---:|---:|
+| late_evidence | 60 | 12 | 60 | 48 |
+| reflection | 60 | 12 | 60 | 48 |
+| rag | 60 | 60 | 60 | 0 |
 
-## Controlled intervention comparisons
-
-A new paired experiment runner tests two isolated workflow factors. For each factor and each of the 16 synthetic incidents, the baseline and intervention use identical case, ReAct + Reflection method, requested provider/model, seed and budget; memory is disabled. The late evidence factor alters only record availability, while the reflection factor alters only the permission to revise after critic review.
-
-| Factor | Pairs | Baseline correct | Intervention correct | Improved pairs | Unchanged correctness | Worse pairs |
-|---|---:|---:|---:|---:|---:|---:|
-| Late evidence release | 16 | 12/16 | 16/16 | 4 | 12 | 0 |
-| Critic-driven revision | 16 | 12/16 | 16/16 | 4 | 12 | 0 |
-
-These are actual offline rule-based results from 32 pairs (64 full investigations); they are descriptive results on designed synthetic scenarios, not evidence of LLM prompt quality or generalized causality. The report `offline_interventions.csv` contains all pair outcomes and `offline_intervention_examples.json` contains two full F-001 pairs with both traces. In F-001, the evidence-release intervention changes the diagnosis from incorrect picking to receiving barcode swap. In the revision pair, both arms receive the evidence, but only the enabled revision arm corrects the diagnosis and proceeds with the simulated corrective action. No model calls are used in this offline test.
+The 180 pairs (360 full investigations) change exactly one factor while holding the rest fixed. RAG did not improve correctness in these synthetic pairs; it changes retrieval operations and context. This is an honest null result, not evidence that RAG generally helps or hurts. Individual traces and paired results are available in reports/offline_interventions.csv and offline_intervention_examples.json. Hosted model sampling can differ even with identical settings.
 
 ## Verification and limitations
-19/19 automated tests passed, including regression checks for closing SQLite handles and deleting temporary database files after both successful and failed transactions. A headless Chromium browser exercised dashboard, searchable scenarios and evidence, event replay and scrubbing, score history and evidence matrix, Markdown and JSON exports, archive and paired-comparison persistence, all-case benchmark, theme switching and reload persistence, and responsive sidebar at desktop and narrow widths without JavaScript errors. The unchanged dependency set previously resolved Windows CPython 3.13 x64 wheels successfully and the frontend built with Node 24. The actual tests ran in a Linux development environment rather than the user's Windows computer. The hosted API protocol was tested using explicitly scripted HTTP fixtures; no live API inference was performed because no credentials were supplied. To complete actual LLM-based comparative findings, configure a supported provider, run the fixed-evidence benchmark with a stable model and repeat within applicable free limits; export the real results from Evaluation Lab. Do not treat rule-mode metrics as results of LLM prompting.
+28/28 automated tests passed in Linux, including all methods on all cases, SQLite connection closure, feedback and adaptation, retrieval gating, paired comparisons, malformed JSON, missing/invalid schema fields, rate limiting and network recovery using HTTP fixtures. The TypeScript/Vite build passed. Headless Chromium checked all 16 palette/mode combinations, separate preference persistence, keyboard dismissal, the locker investigation, feedback panel, reasoning tree, existing-mode migration, invalid palette recovery, and 320px and 390px narrow layouts with no JavaScript page errors. The 672 representative contrast comparisons passed (42 pairings per combination); this does not constitute full accessibility compliance. See reports/validation_environment.json.
 
-The environment is deliberately synthetic, records are read-only, and corrective actions change only simulated state. No production authentication, external enterprise integration, or claim of real-world accuracy is provided. Cancellation is cooperative; a current hosted HTTP request may run until it times out. Failed calls are visible; aggregate accuracy covers completed runs and reports completion counts. Free router variants may change models, so fixed model IDs are preferable.
+Actual Windows execution and live Groq/OpenRouter inference were not tested here. The dependency set is unchanged, and no new runtime dependency, paid service or model download is required. Use a fixed hosted model and real repeated experiments for prompt-quality conclusions. Cancellation is cooperative and a current network request may need to return or time out. The application is for localhost demonstrations, not production deployment.

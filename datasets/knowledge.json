@@ -1,0 +1,242 @@
+[
+  {
+    "id": "KB-001",
+    "department": "Fulfillment",
+    "title": "Order and SKU traceability",
+    "text": "Compare original order line, physical item, pick scan, pack recipe, packaging and carrier handoff. Barcode agreement alone is not physical-item verification."
+  },
+  {
+    "id": "KB-002",
+    "department": "Inventory",
+    "title": "Transaction reconciliation",
+    "text": "Compare ledger movements, physical counts, transfer references, reservations and transaction timestamps. Check units and duplicate transaction identifiers before adjusting stock."
+  },
+  {
+    "id": "KB-003",
+    "department": "Order processing",
+    "title": "Event and workflow integrity",
+    "text": "Examine source request, persisted fields, rule version and event ordering. Check idempotency and state-transition constraints; replay with controlled input."
+  },
+  {
+    "id": "KB-004",
+    "department": "Quality",
+    "title": "Independent quality control",
+    "text": "Use independently calibrated controls and untouched samples. Compare lot, approved specification, instrument settings and process parameters. Quarantine affected records until corroborated."
+  },
+  {
+    "id": "KB-005",
+    "department": "Logistics",
+    "title": "Shipment chain of custody",
+    "text": "Reconcile dispatch, route assignment, receiving appointment, seal and handoff records. Normalize time zones and units, and separate delays from missing tracking events."
+  },
+  {
+    "id": "KB-006",
+    "department": "Returns",
+    "title": "Return authorization and grading",
+    "text": "Trace original order, authorization, receiving scan, rubric revision, payment reference and refund settlement. Never issue duplicate refunds based on status alone."
+  },
+  {
+    "id": "KB-007",
+    "department": "Procurement",
+    "title": "Purchase order verification",
+    "text": "Compare approved purchase terms, supplier invoice, receipt quantity and unit of measure. Recalculate charges separately; inspect approval routing and effective master data."
+  },
+  {
+    "id": "KB-008",
+    "department": "Warehouse",
+    "title": "Station equipment diagnosis",
+    "text": "Compare controller logs, device status, calibration, local configuration and known-good controls. Test only approved simulated corrective actions."
+  },
+  {
+    "id": "KB-009",
+    "department": "Quality",
+    "title": "Evidence reliability",
+    "text": "Separate direct observations from inference. Repeated copies of one record are not independent corroboration. Record uncertainty and seek a second source when evidence conflicts."
+  },
+  {
+    "id": "KB-010",
+    "department": "Operations",
+    "title": "Adaptive investigation procedure",
+    "text": "Preserve the initial diagnosis, release new records only when available, reassess competing hypotheses, record changed evidence and validate the proposed action."
+  },
+  {
+    "id": "KB-011",
+    "department": "Operations",
+    "title": "Corrective action approval",
+    "text": "An action should address the supported failure point, stay within the permitted action list and pass independent review. Withhold action if evidence is insufficient."
+  },
+  {
+    "id": "KB-012",
+    "department": "Operations",
+    "title": "Escalation and abstention",
+    "text": "When alternatives remain equally supported, request additional evidence. Distinguish a plausible lead from a confirmed diagnosis."
+  },
+  {
+    "id": "KB-013",
+    "department": "Order processing",
+    "title": "Data mapping checks",
+    "text": "Review field mapping, schema version, serialization, unit conversion, locale and date handling. Compare source and destination values using an independent controlled replay."
+  },
+  {
+    "id": "KB-014",
+    "department": "Inventory",
+    "title": "Concurrency and replay",
+    "text": "Check transaction version, unique event identifier, retry policy and atomicity. Verify replay behavior against an independently observed physical or ledger state."
+  },
+  {
+    "id": "KB-015",
+    "department": "Warehouse",
+    "title": "Device and print output control",
+    "text": "Compare output with reference samples, device configuration and calibration logs. A device returning success need not mean that the physical output is correct."
+  },
+  {
+    "id": "KB-016",
+    "department": "Logistics",
+    "title": "Telemetry and time normalization",
+    "text": "Check device power, upload queues, clock synchronization, time-zone conversion and service availability separately. A missing signal is not proof of a missed event."
+  },
+  {
+    "id": "KB-017",
+    "department": "Procurement",
+    "title": "Pricing and accounting reconciliation",
+    "text": "Trace original transaction references and the applied calculation. Check header versus allocated charges, currency, quantity units and settlement entries."
+  },
+  {
+    "id": "KB-018",
+    "department": "Quality",
+    "title": "Configuration and version drift",
+    "text": "Compare approved specifications, active recipe, firmware profile, rubric revision and last update. Test the same input against controlled configuration versions."
+  },
+  {
+    "id": "KB-019",
+    "department": "Fulfillment",
+    "title": "Kit and localization validation",
+    "text": "Check component quantity, localization and versioned bill of materials against approved specifications; compare the assembled physical output."
+  },
+  {
+    "id": "KB-020",
+    "department": "Operations",
+    "title": "Incident record provenance",
+    "text": "Use a record identifier, source department and capture time to trace a claim. Distinguish catalog metadata from observed content and cite only opened records."
+  },
+  {
+    "id": "KB-021",
+    "department": "Returns",
+    "title": "Payment settlement controls",
+    "text": "Match refund and replacement transactions to the authorized order and settlement reference. A pending UI state does not establish whether funds moved."
+  },
+  {
+    "id": "KB-022",
+    "department": "Inventory",
+    "title": "Location availability",
+    "text": "Compare live location master, cache freshness, serial movement and stock reservation; do not assume a suggestion reflects the latest availability."
+  },
+  {
+    "id": "KB-023",
+    "department": "Quality",
+    "title": "Batch sampling",
+    "text": "Compare affected lots with independently sampled controls. Identify common process conditions but do not generalize without supporting observations."
+  },
+  {
+    "id": "KB-024",
+    "department": "Order processing",
+    "title": "Policy and rule precedence",
+    "text": "Compare effective dates, ordered rules, eligibility conditions and exceptions. Reproduce the issue with an approved synthetic test input."
+  },
+  {
+    "id": "KB-025",
+    "department": "Inventory",
+    "title": "Available-to-promise controls",
+    "text": "Compare physical, reserved, in-transit, damaged and available balances separately. Verify that only eligible stock states contribute to saleable quantity. Reconcile state transitions with receiving receipts and reservation timestamps before an adjustment."
+  },
+  {
+    "id": "KB-026",
+    "department": "Fulfillment",
+    "title": "Receipt privacy and template validation",
+    "text": "Inspect the order flags, applicable receipt template version, and projected fields. Test a gift and a standard order with the same product; suppress only fields the approved receipt policy excludes. Preserve the original order record for reconciliation."
+  },
+  {
+    "id": "KB-027",
+    "department": "Logistics",
+    "title": "Parcel locker handoff reconciliation",
+    "text": "Reconcile shipment identifier, locker identifier, compartment assignment and access-code issuance records. Test a controlled assignment after synchronization. Do not infer failed delivery from a rejected code alone."
+  },
+  {
+    "id": "KB-028",
+    "department": "Returns",
+    "title": "Partial refund reconciliation",
+    "text": "Recompute proportional discounts and refundable amounts from original order quantities, tax, paid amount and returned quantity. Compare gateway settlement identifiers and ledger entries. Reject refunds that exceed the net amount paid for the eligible lines."
+  },
+  {
+    "id": "KB-029",
+    "department": "Quality",
+    "title": "Sealing process control",
+    "text": "Review the approved seal specification, active dwell timing, pressure, temperature and consumable batch. Use known-good controls and isolate affected samples. Rerun a documented acceptance test after a simulated correction."
+  },
+  {
+    "id": "KB-030",
+    "department": "Procurement",
+    "title": "Contract effective-date validation",
+    "text": "Compare approved contract version, inclusive or exclusive effective-date boundaries, pricing schedule and invoice timestamp. Test boundary dates against the business rule before changing the rate or posting an adjustment."
+  },
+  {
+    "id": "KB-031",
+    "department": "Order processing",
+    "title": "Customer data synchronization",
+    "text": "Compare the submitted order contact details, persisted profile revision, cache timestamp and notification payload. Use non-sensitive test addresses, and verify refresh behavior before attributing the discrepancy to the outbound delivery service."
+  },
+  {
+    "id": "KB-032",
+    "department": "Warehouse",
+    "title": "Location and zone map versioning",
+    "text": "Compare physical location labels, transmitted scanner code, location master, active map version and routing lookup. Replay a known identifier in a controlled environment and separate map errors from device communication errors."
+  },
+  {
+    "id": "KB-033",
+    "department": "Operations",
+    "title": "Incident evidence retention",
+    "text": "Freeze relevant source references, timestamps and version identifiers before investigating. Distinguish missing records from negative observations. Retain an auditable list of observed records and clearly label any unresolved information gap."
+  },
+  {
+    "id": "KB-034",
+    "department": "Quality",
+    "title": "Control sample interpretation",
+    "text": "Choose a representative untouched sample from the same batch and a known-good comparison sample. Keep test conditions and instrument settings consistent. Repeat anomalous results independently before treating one reading as causal."
+  },
+  {
+    "id": "KB-035",
+    "department": "Inventory",
+    "title": "Stock state change audit",
+    "text": "Link adjustment reason, previous and new stock state, operator authorization and event identifiers. Reconstruct the transaction sequence instead of comparing only current balances. Check that subsequent processing did not overwrite the original state."
+  },
+  {
+    "id": "KB-036",
+    "department": "Fulfillment",
+    "title": "Order field and pack rule reconciliation",
+    "text": "Track a requested attribute from order capture to the validated payload, pick instructions and final pack output. Compare the effective rule version at every handoff. Verify with a controlled order carrying the same attribute and a negative control."
+  },
+  {
+    "id": "KB-037",
+    "department": "Operations",
+    "title": "Independent review and abstention",
+    "text": "Check whether the proposed explanation cites observed records, explains the reported symptom and addresses conflicting evidence. Withhold corrective action when equally plausible alternatives remain unresolved. Preserve the critic decision and requested additional evidence."
+  },
+  {
+    "id": "KB-038",
+    "department": "Logistics",
+    "title": "Carrier event identity and ordering",
+    "text": "Validate parcel identifier, event source, sequence version, effective timestamp and duplicate event handling. Compare the last confirmed physical handoff with reported status. Do not substitute an expected itinerary for an observed movement."
+  },
+  {
+    "id": "KB-039",
+    "department": "Procurement",
+    "title": "Supplier performance exception triage",
+    "text": "Separate purchase order quantity, approved delivery schedule, goods receipt, invoice and documented acceptance. Compare original supplier commitment with confirmed receipt rather than using a single dashboard status as proof."
+  },
+  {
+    "id": "KB-040",
+    "department": "Operations",
+    "title": "Safe corrective action verification",
+    "text": "Select only an authorized simulated action that addresses the supported failure mechanism. Define the expected postcondition and a negative control. Record both the before and after state; stop if a new contradiction or unverified side effect appears."
+  }
+]

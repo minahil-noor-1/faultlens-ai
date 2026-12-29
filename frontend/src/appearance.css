@@ -1,0 +1,39 @@
+/* Theme selector: previews are small, deliberate samples of the actual palettes. */
+.palette-trigger{gap:7px}
+.palette-swatch{width:11px;height:11px;border:1px solid var(--stroke);border-radius:50%;flex:none}
+.appearance-dialog{width:min(720px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 40px);border:1px solid var(--stroke);border-radius:18px;background:var(--panel);color:var(--text);box-shadow:0 18px 70px var(--shadow);padding:0;overflow:auto;position:fixed;margin:auto;scrollbar-color:var(--stroke) var(--panel2)}
+.appearance-dialog::backdrop{background:var(--mask);backdrop-filter:blur(3px)}
+.appearance-inner{padding:24px;display:grid;gap:18px}
+.appearance-header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.appearance-header h2{font-size:24px;letter-spacing:-.5px}
+.appearance-header p{font-size:13px;color:var(--muted);margin-top:5px}
+.appearance-header .icon-btn{flex:none}
+.appearance-mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:var(--panel2)}
+.appearance-label{font-size:13px;font-weight:650}
+.appearance-segment{display:flex;gap:5px;padding:4px;background:var(--raised);border-radius:9px}
+.appearance-segment button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 13px;min-width:83px;min-height:33px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font-size:12px;font-weight:650}
+.appearance-segment button.active{color:var(--cyan);border-color:var(--cyan-border);background:var(--panel)}
+.appearance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.palette-card{min-width:0;text-align:left;padding:11px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);color:var(--text)}
+.palette-card:hover{border-color:var(--cyan)}
+.palette-card.selected{border-color:var(--cyan);background:var(--cyan-soft)}
+.palette-card-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;line-height:1.25}
+.palette-selected-mark{display:grid;place-items:center;width:20px;height:20px;flex:none;color:var(--cyan);border-radius:50%;border:1px solid var(--stroke)}
+.palette-card.selected .palette-selected-mark{border-color:var(--cyan);background:var(--cyan-soft)}
+.appearance-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+.appearance-preview-part{display:flex;flex-direction:column;gap:5px;min-width:0}
+.appearance-preview{display:grid;grid-template-columns:22% minmax(0,1fr);height:49px;overflow:hidden;border:1px solid;border-radius:6px}
+.preview-nav{display:flex;align-items:center;flex-direction:column;gap:4px;padding:5px 2px}
+.preview-nav i{height:2px;width:100%;border-radius:2px;opacity:.7}
+.preview-main{display:flex;flex-direction:column;gap:4px;padding:6px 4px;min-width:0}
+.preview-line{width:85%;height:3px;border-radius:2px;opacity:.8}
+.preview-panel{height:17px;border-radius:3px;display:flex;align-items:flex-end;justify-content:space-around;padding:3px;gap:2px}
+.preview-panel i{width:27%;height:45%;border-radius:1px;opacity:.7}
+.preview-panel i:nth-child(2){height:90%}.preview-panel i:nth-child(3){height:65%}
+.preview-pill{height:4px;width:50%;border-radius:3px}
+.preview-label{font-size:10px;text-align:center;color:var(--muted)}
+.appearance-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--border)}
+.appearance-footer .btn{min-width:88px}
+@media(max-width:1100px){.palette-trigger .palette-trigger-name{display:none}}
+@media(max-width:760px){.palette-trigger .palette-swatch{display:none}.appearance-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}.appearance-inner{padding:17px;gap:14px}.appearance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.palette-card{padding:10px}.appearance-preview{height:53px}.appearance-header h2{font-size:21px}}
+@media(max-width:370px){.topbar .top-actions{gap:4px}.topbar .theme-toggle,.topbar .icon-btn{padding:6px;min-width:32px}.appearance-inner{padding:13px}.appearance-mode-row{gap:7px;padding:8px}.appearance-segment button{min-width:66px;padding:7px 8px}.appearance-grid{gap:7px}}

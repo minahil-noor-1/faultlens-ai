@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: faultlens-ai-minahil
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: PUBLIC_DEMO_COOKIE_SECURE
+        value: "1"

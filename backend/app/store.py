@@ -6,8 +6,9 @@ from .config import DB
 def now(): return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 class Store:
-    def __init__(self, path=DB):
+    def __init__(self, path=DB, retain=None):
         self.path = path
+        self.retain = retain
         self.lock = threading.RLock()
         with self.connect() as db:
             db.executescript("""CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, created TEXT NOT NULL, payload TEXT NOT NULL);
@@ -31,6 +32,8 @@ class Store:
         if table not in ("runs","episodes","benchmarks","comparisons"): raise ValueError("table")
         with self.lock, self.connect() as db:
             db.execute(f"INSERT OR REPLACE INTO {table} VALUES (?,?,?)",(item["id"],item.get("created",now()),json.dumps(item,ensure_ascii=False)))
+            if self.retain:
+                db.execute(f"DELETE FROM {table} WHERE id NOT IN (SELECT id FROM {table} ORDER BY created DESC LIMIT ?)",(self.retain,))
     def get(self, table, id):
         if table not in ("runs","episodes","benchmarks","comparisons"): raise ValueError("table")
         with self.connect() as db:

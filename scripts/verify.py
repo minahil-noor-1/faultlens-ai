@@ -28,14 +28,14 @@ def main():
             writer=csv.DictWriter(f,fieldnames=list(dynamic[0]));writer.writeheader();writer.writerows(dynamic)
         paired=[]; examples=[]
         for cid in CASES:
-            for factor in ("late_evidence","reflection"):
+            for factor in ("late_evidence","reflection","rag"):
                 req={"case_id":cid,"factor":factor,"mode":"react_reflection","provider":"demo","seed":42}
                 pair_rows=[]
                 for arm,label,arm_req in arms(req):
                     pair_rows.append({"arm":arm,"label":label,"request":arm_req,"status":"completed","result":service.execute(arm_req)})
                 diff=compare(pair_rows)
                 a,b=(r["result"] for r in pair_rows)
-                paired.append({"case_id":cid,"factor":factor,"baseline_diagnosis":a["diagnosis"]["label"],"intervention_diagnosis":b["diagnosis"]["label"],"baseline_correct":a["metrics"]["correct"],"intervention_correct":b["metrics"]["correct"],"correctness_delta":diff["correctness_delta"],"baseline_action":a["action_status"],"intervention_action":b["action_status"],"observed_delta":diff["delta"]["observed_count"],"steps_delta":diff["delta"]["reasoning_steps"],"tools_delta":diff["delta"]["tool_calls"]})
+                paired.append({"case_id":cid,"factor":factor,"baseline_diagnosis":a["diagnosis"]["label"],"intervention_diagnosis":b["diagnosis"]["label"],"baseline_correct":a["metrics"]["correct"],"intervention_correct":b["metrics"]["correct"],"correctness_delta":diff["correctness_delta"],"baseline_action":a["action_status"],"intervention_action":b["action_status"],"observed_delta":diff["delta"]["observed_count"],"steps_delta":diff["delta"]["reasoning_steps"],"tools_delta":diff["delta"]["tool_calls"],"retrieval_delta":diff["delta"]["rag_retrievals"]})
                 if cid=="F-001":examples.append({"request":req,"rows":pair_rows,"comparison":diff})
         with (out/"offline_interventions.csv").open("w",newline="",encoding="utf-8") as f:
             writer=csv.DictWriter(f,fieldnames=list(paired[0]));writer.writeheader();writer.writerows(paired)
@@ -55,7 +55,7 @@ def main():
             writer=csv.DictWriter(f,fieldnames=list(agg[0]));writer.writeheader();writer.writerows(agg)
         with (out/"expanded_offline_comparison.csv").open("w",newline="",encoding="utf-8") as f:
             writer=csv.DictWriter(f,fieldnames=list(expanded[0]));writer.writeheader();writer.writerows(expanded)
-        summary={"cases":len(CASES),"evidence_records":sum(len(c["records"]) for c in CASES.values()),"late_records":sum(r["phase"]=="late" for c in CASES.values() for r in c["records"]),"core_offline_executions":len(core),"full_dynamic_investigations":len(dynamic),"dynamic_correct":sum(r["correct"] for r in dynamic),"dynamic_validator_pass":sum(r["validator_pass"] for r in dynamic),"tests_run":result.testsRun,"passed":result.testsRun-len(result.failures)-len(result.errors),"failures":len(result.failures),"errors":len(result.errors),"offline_executions":len(rows),"paired_comparisons":len(paired),"paired_full_investigations":2*len(paired),"adaptation_improved":demo["metrics"]["improved"],"memory_episodes_retrieved":len(memory_demo["memory_used"]),"live_hosted_llm_test":"not executed without user credentials"}
+        summary={"cases":len(CASES),"knowledge_documents":len(__import__("app.retrieval",fromlist=["KNOWLEDGE"]).KNOWLEDGE),"evidence_records":sum(len(c["records"]) for c in CASES.values()),"late_records":sum(r["phase"]=="late" for c in CASES.values() for r in c["records"]),"core_offline_executions":len(core),"full_dynamic_investigations":len(dynamic),"dynamic_correct":sum(r["correct"] for r in dynamic),"dynamic_validator_pass":sum(r["validator_pass"] for r in dynamic),"tests_run":result.testsRun,"passed":result.testsRun-len(result.failures)-len(result.errors),"failures":len(result.failures),"errors":len(result.errors),"offline_executions":len(rows),"paired_comparisons":len(paired),"paired_full_investigations":2*len(paired),"adaptation_improved":demo["metrics"]["improved"],"memory_episodes_retrieved":len(memory_demo["memory_used"]),"live_hosted_llm_test":"not executed without user credentials"}
         (out/"verification_summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
         print(json.dumps(summary,indent=2));service.executor.shutdown(wait=True)
     return 0

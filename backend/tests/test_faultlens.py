@@ -169,8 +169,8 @@ class TestFaultLens(unittest.TestCase):
         self.assertFalse(path.exists())
     def test_expanded_data_and_every_method(self):
         from app.evaluation import TRUTH
-        self.assertEqual(len(CASES),16)
-        self.assertEqual(sum(len(c["records"]) for c in CASES.values()),131)
+        self.assertEqual(len(CASES),60)
+        self.assertEqual(sum(len(c["records"]) for c in CASES.values()),675)
         ids=[r["id"] for c in CASES.values() for r in c["records"]]
         self.assertEqual(len(ids),len(set(ids)))
         self.assertEqual(set(CASES),set(TRUTH))
@@ -256,7 +256,7 @@ class TestFaultLens(unittest.TestCase):
             self.assertEqual(client.post("/api/comparisons",json={"case_id":"missing"}).status_code,404)
             self.assertEqual(client.post("/api/comparisons",json={"case_id":"F-001","factor":"wrong"}).status_code,422)
             self.assertIsInstance(client.get("/api/comparisons").json(),list)
-            self.assertEqual(len(client.get("/api/cases").json()),16)
+            self.assertEqual(len(client.get("/api/cases").json()),60)
             self.assertEqual(client.post("/api/runs",json={"case_id":"missing"}).status_code,404)
             self.assertEqual(client.post("/api/provider/test",json={"provider":"demo"}).json()["status"],"pass")
 if __name__=="__main__":unittest.main()

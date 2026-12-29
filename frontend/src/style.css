@@ -188,6 +188,8 @@ input.flow-scrubber{padding:0!important;appearance:auto;border:0!important;backg
 
 /* Theme switches are immediate rather than interpolating potentially low-contrast colors. */
 .btn,.incident-card{transition:transform .15s,box-shadow .15s}
+.switch{transition:none}
+.switch:after{transition:transform .15s,right .15s,left .15s}
 input.flow-scrubber{appearance:none!important;-webkit-appearance:none!important}
 input.flow-scrubber::-webkit-slider-runnable-track{height:5px;border-radius:10px;background:linear-gradient(to right,var(--cyan) var(--seek-progress),var(--raised) var(--seek-progress))}
 input.flow-scrubber::-moz-range-track{height:5px;border-radius:10px;background:linear-gradient(to right,var(--cyan) var(--seek-progress),var(--raised) var(--seek-progress))}
@@ -201,3 +203,5 @@ input.flow-scrubber::-moz-range-thumb{width:13px;height:13px;border-radius:50%;b
 .developer-credit strong{font-weight:700;color:var(--cyan)}
 @media(max-width:1000px){.developer-credit{margin-right:10px;font-size:11px}}
 @media(max-width:760px){.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;height:auto;min-height:76px;gap:5px 8px;padding:7px 11px}.topbar .developer-credit{grid-column:1/-1;grid-row:2;margin:0;justify-self:end}.topbar .top-actions{grid-row:1;grid-column:2}}
+
+.hosted-demo-banner{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:11px 14px;margin:0 0 16px;border:1px solid currentColor;border-radius:10px;font-size:12px;opacity:.9}.hosted-demo-banner span{flex:1;min-width:180px}
